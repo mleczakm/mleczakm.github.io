@@ -41,6 +41,8 @@ Original lightweight HTML/CSS/JS adaptations of the requested interaction patter
 - [Uiverse buttons](https://uiverse.io/buttons): hover/arrow feedback and clear interactive states.
 - [Mobbin](https://mobbin.com/): restrained hierarchy, segmented controls and progressive disclosure. Used as a public design reference, not as a component library.
 
+Branding follows [mleczki.pl](https://mleczki.pl): navy `#0f172a`, cargo green `#0d5336`, amber `#d97706`, and the three-slanted-bands "m" mark (inline SVG `mark` in `scripts/build.py`, mirrored in `assets/favicon.svg` and the BLIK page header/footer). Tokens live in `:root` of `assets/site.css`; the "Brand layer" block at the end of that file holds the mark, hero portrait, about photo and navy contact section. `assets/michal.webp` (hero, contact, JSON-LD `image`) and `assets/michal-bike.webp` (about) are the owner's photos, re-encoded without metadata. The social preview PNGs still use the previous palette.
+
 Manrope is self-hosted under SIL OFL; see `assets/Manrope-OFL.txt`. Project artwork uses the owner's Ceramiza mark and cargo product photo, the public SprintSpaces demo screenshot, and original CSS compositions. The screenshot shows sample data. Project descriptions are grounded in the existing portfolio and corresponding project documentation. Verification copy follows BezReszty's `docs/VERIFICATION.md`: operator-controlled checking, not automated KYC.
 
 The social preview PNGs are local assets. To regenerate them, run `python3 scripts/social-cards.py` with Pillow installed (optional authoring dependency, not needed to build/serve the site).
