@@ -57,6 +57,6 @@ const image = new URL(cardUrl(card ?? indexCardSlug(lang)), Astro.site).href;
   </nav>
 </div></header>
 <main id="main"><slot /></main>
-<footer class="container site-footer"><a class="wordmark" href={homeUrl(lang)}><Mark /><span>Michał Mleczko<small>{t.tagline}</small></span></a><div><a href={indexUrl(lang)}>{t.blog}</a><a href={feedUrl(lang)}>RSS</a><a href="https://github.com/mleczakm">GitHub <span aria-hidden="true">↗</span></a><a href="https://linkedin.com/in/michal-mleczko/">LinkedIn <span aria-hidden="true">↗</span></a><span>© {new Date().getFullYear()}</span></div></footer>
+<footer class="container site-footer"><a class="wordmark" href={homeUrl(lang)}><Mark /><span>Michał Mleczko<small>{t.tagline}</small></span></a><div><a href={indexUrl(lang)}>{t.blog}</a><a href={feedUrl(lang)}>RSS</a><a href="https://github.com/mleczakm">GitHub <span aria-hidden="true">↗</span></a><a href="https://linkedin.com/in/michal-mleczko/">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://x.com/mleczko_dev">X <span aria-hidden="true">↗</span></a><span>© {new Date().getFullYear()}</span></div></footer>
 </body>
 </html>

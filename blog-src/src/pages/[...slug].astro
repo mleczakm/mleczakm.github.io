@@ -26,7 +26,7 @@ const jsonLd = {
   inLanguage: post.data.lang,
   keywords: post.data.tags.join(', '),
   mainEntityOfPage: url,
-  author: { '@type': 'Person', name: 'Michał Mleczko', url: 'https://mleczakm.github.io/', sameAs: ['https://github.com/mleczakm'] },
+  author: { '@type': 'Person', name: 'Michał Mleczko', url: 'https://mleczakm.github.io/', sameAs: ['https://github.com/mleczakm', 'https://x.com/mleczko_dev'] },
 };
 ---
 <Base lang={lang} card={post.id} alternates={alternates} title={`${post.data.title} — Michał Mleczko`} description={post.data.description} type="article" published={post.data.pubDate} modified={post.data.updatedDate} jsonLd={jsonLd}>

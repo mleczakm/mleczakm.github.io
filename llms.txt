@@ -30,6 +30,7 @@
 - Location: Radzymin / Warsaw, Poland; remote collaboration.
 - [LinkedIn](https://linkedin.com/in/michal-mleczko/)
 - [GitHub](https://github.com/mleczakm)
+- [X](https://x.com/mleczko_dev)
 
 ## Website behavior
 The AI workflow is an illustrative demo and does not execute real business operations. The cost calculator uses illustrative, editable monthly costs. Contact enquiries use Formspree. Both language pages contain full static HTML. The original /platnosci-blik/ URL remains unchanged.
