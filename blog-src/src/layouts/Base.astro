@@ -1,6 +1,7 @@
 ---
 import Mark from '../components/Mark.astro';
 import '../styles/blog.css';
+import { feedUrl, homeUrl, indexUrl, ui, type Lang } from '../lib';
 
 interface Props {
   title: string;
@@ -9,41 +10,51 @@ interface Props {
   published?: Date;
   modified?: Date;
   jsonLd?: Record<string, unknown>;
+  lang?: Lang;
+  /** Other-language versions of this page, as site-absolute paths (hreflang + language switch). */
+  alternates?: Partial<Record<Lang, string>>;
 }
 
-const { title, description, type = 'website', published, modified, jsonLd } = Astro.props;
+const { title, description, type = 'website', published, modified, jsonLd, lang = 'pl', alternates } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const abs = (path: string) => new URL(path, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const base = import.meta.env.BASE_URL;
-const image = new URL('/assets/social-pl.png', Astro.site).href;
+const image = new URL(`/assets/social-${lang}.png`, Astro.site).href;
 ---
 <!doctype html>
-<html lang="pl">
+<html lang={t.htmlLang}>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}><meta name="author" content="Michał Mleczko"><meta name="theme-color" content="#f8fafc">
 <link rel="canonical" href={canonical}>
-<meta property="og:type" content={type}><meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={canonical}><meta property="og:locale" content="pl_PL"><meta property="og:image" content={image}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content={type}><meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={canonical}><meta property="og:locale" content={t.locale}><meta property="og:image" content={image}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 {published && <meta property="article:published_time" content={published.toISOString()} />}
 {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content={title}><meta name="twitter:description" content={description}><meta name="twitter:image" content={image}>
-<link rel="alternate" type="application/rss+xml" title="Michał Mleczko — blog" href={`${base}rss.xml`}>
+{alternates && <link rel="alternate" hreflang={lang} href={canonical} />}
+{alternates && Object.entries(alternates).map(([code, path]) => <link rel="alternate" hreflang={code} href={abs(path)} />)}
+{alternates && <link rel="alternate" hreflang="x-default" href={lang === 'pl' ? canonical : abs(alternates.pl ?? canonical)} />}
+<link rel="alternate" type="application/rss+xml" title={t.rss} href={feedUrl(lang)}>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 </head>
 <body class="blog">
-<a class="skip-link" href="#main">Przejdź do treści</a>
+<a class="skip-link" href="#main">{t.skip}</a>
 <header class="site-header"><div class="container nav-wrap">
-  <a class="wordmark" href="/" aria-label="Michał Mleczko — strona główna"><Mark /><span>Michał Mleczko<small>ENGINEER & BUILDER</small></span></a>
-  <nav class="blog-nav" aria-label="Nawigacja główna">
-    <a href="/">Portfolio</a>
-    <a href={base} aria-current={Astro.url.pathname.startsWith(base) ? 'page' : undefined}>Blog</a>
-    <a class="button button-small" href="/#contact">Umów konsultację</a>
+  <a class="wordmark" href={homeUrl(lang)} aria-label={`Michał Mleczko — ${t.home}`}><Mark /><span>Michał Mleczko<small>ENGINEER & BUILDER</small></span></a>
+  <nav class="blog-nav" aria-label={t.nav}>
+    <a href={homeUrl(lang)}>{t.portfolio}</a>
+    <a href={indexUrl(lang)} aria-current={Astro.url.pathname.startsWith(indexUrl(lang)) ? 'page' : undefined}>{t.blog}</a>
+    {alternates?.[other] && <a class="language-link" href={alternates[other]} lang={other} hreflang={other}>{other.toUpperCase()}</a>}
+    <a class="button button-small" href={`${homeUrl(lang)}#contact`}>{t.consult}</a>
   </nav>
 </div></header>
 <main id="main"><slot /></main>
-<footer class="container site-footer"><a class="wordmark" href="/"><Mark /><span>Michał Mleczko<small>DOBRE POMYSŁY. DZIAŁAJĄCE SYSTEMY.</small></span></a><div><a href={base}>Blog</a><a href={`${base}rss.xml`}>RSS</a><a href="https://github.com/mleczakm">GitHub <span aria-hidden="true">↗</span></a><a href="https://linkedin.com/in/michal-mleczko/">LinkedIn <span aria-hidden="true">↗</span></a><span>© {new Date().getFullYear()}</span></div></footer>
+<footer class="container site-footer"><a class="wordmark" href={homeUrl(lang)}><Mark /><span>Michał Mleczko<small>{t.tagline}</small></span></a><div><a href={indexUrl(lang)}>{t.blog}</a><a href={feedUrl(lang)}>RSS</a><a href="https://github.com/mleczakm">GitHub <span aria-hidden="true">↗</span></a><a href="https://linkedin.com/in/michal-mleczko/">LinkedIn <span aria-hidden="true">↗</span></a><span>© {new Date().getFullYear()}</span></div></footer>
 </body>
 </html>

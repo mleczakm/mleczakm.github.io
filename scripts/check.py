@@ -54,15 +54,26 @@ for lang, file in [('pl','index.html'),('en','en/index.html')]:
     assert not any(t=='script' and a.get('src','').startswith('https:') for t,a in tags), 'Unexpected external runtime'
     for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',p.path.read_text(),re.S): json.loads(m)
 assert pages['index.html'].ids==pages['en/index.html'].ids, 'Language section IDs differ'
+def alternates(page): return {a['hreflang']: urlsplit(a['href']).path for t,a in page.tags if t=='link' and a.get('rel')=='alternate' and a.get('hreflang')}
+assert '/blog/' in pages['index.html'].refs and '/blog/en/' in pages['en/index.html'].refs, 'Portfolio does not link the blog'
 for file in blog_pages:
-    tags=pages[file].tags
+    page=pages[file]; tags=page.tags
+    lang='en' if file.startswith('blog/en/') else 'pl'
+    assert next(a['lang'] for t,a in tags if t=='html')==lang, f'{file}: html lang should be {lang}'
     assert sum(t=='h1' for t,a in tags)==1, f'{file}: expected one h1'
     canonical=next(a['href'] for t,a in tags if t=='link' and a.get('rel')=='canonical')
     assert canonical=='https://mleczakm.github.io/'+file.removesuffix('index.html'), f'{file}: canonical {canonical}'
-    for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',pages[file].path.read_text(),re.S): json.loads(m)
-    if file!='blog/index.html': assert '/'+file.removesuffix('index.html') in pages['blog/index.html'].refs, f'{file} missing from blog index'
-    assert '/blog/' in pages['index.html'].refs and '/blog/' in pages['en/index.html'].refs, 'Portfolio does not link the blog'
-for feed in ('blog/rss.xml','blog/sitemap.xml'): ET.parse(ROOT/feed)
+    for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',page.path.read_text(),re.S): json.loads(m)
+    index='blog/en/index.html' if lang=='en' else 'blog/index.html'
+    if file not in ('blog/index.html','blog/en/index.html'): assert '/'+file.removesuffix('index.html') in pages[index].refs, f'{file} missing from {index}'
+    alt=alternates(page)
+    for code, path in alt.items():  # hreflang pairs must be reciprocal and point at built pages
+        target=path.strip('/')+'/index.html'
+        assert target in pages, f'{file}: hreflang {code} points to missing {path}'
+        if code not in ('x-default',lang): assert alternates(pages[target]).get(lang)=='/'+file.removesuffix('index.html'), f'{file}: {path} does not link back'
+for feed in ('blog/rss.xml','blog/en/rss.xml'): assert ET.parse(ROOT/feed).getroot().find('./channel/item') is not None, f'{feed}: no items'
+assert 'blog/en/kiddo-swoole-scheduler-coroutines/index.html' in blog_pages, 'English Kiddo article not built'
+ET.parse(ROOT/'blog/sitemap.xml')
 print(f'OK blog: {len(blog_pages)} pages, canonical URLs, JSON-LD, RSS and sitemap')
 assert 'weryfikacja' in pages['platnosci-blik/index.html'].ids
 for asset in re.findall(r"url\(['\"]?(/[^)'\"]+)", (ROOT/'assets/site.css').read_text()):

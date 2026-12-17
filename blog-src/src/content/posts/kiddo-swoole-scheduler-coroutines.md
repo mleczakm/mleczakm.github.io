@@ -3,6 +3,7 @@ title: 'Kiddo na Swoole: scheduler w pętli zdarzeń, coroutines i polowanie na 
 description: 'Półtora roku z Symfony na Swoole w produkcyjnym systemie rezerwacji: od Timer::tick w konfiguratorze, przez coroutines, z-engine i io_uring, po własny bundle schedulera i wyciek, który kosztował 1,5 GiB RAM na 5000 żądań.'
 pubDate: 2026-11-28
 tags: ['PHP', 'Symfony', 'Swoole', 'Coroutines', 'Scheduler', 'Open source']
+featured: true
 ---
 
 [Kiddo](https://github.com/mleczakm/kiddo) to otwartoźródłowy system rezerwacji i obsługi warsztatów dla dzieci. Na produkcji działa jako [Warsztatownia Sensoryczna](https://warsztatowniasensoryczna.pl). Rodzice zapisują dzieci na zajęcia, kupują karnety i płacą przelewem BLIK na telefon, bez operatora płatności. Kiddo sam czyta powiadomienia bankowe ze skrzynki IMAP, dopasowuje wpłaty po kodzie płatności, wysyła przypomnienia i wygasza nieopłacone rezerwacje.

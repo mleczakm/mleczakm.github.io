@@ -12,6 +12,8 @@ const posts = defineCollection({
     tags: z.array(z.string()).default([]),
     lang: z.enum(['pl', 'en']).default('pl'),
     draft: z.boolean().default(false),
+    /** Shown first in the portfolio's "Blog" section, ahead of newer posts. */
+    featured: z.boolean().default(false),
   }),
 });
 

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { feedUrl, formatDate, indexUrl, postUrl, publishedPosts, readingMinutes, ui, type Lang } from '../lib';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const posts = await publishedPosts(lang);
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const hasOther = (await publishedPosts(other)).length > 0;
+const blogJsonLd = { '@context': 'https://schema.org', '@type': 'Blog', name: t.rss, url: new URL(indexUrl(lang), Astro.site).href, inLanguage: lang, author: { '@type': 'Person', name: 'Michał Mleczko', url: 'https://mleczakm.github.io/' } };
+---
+<Base lang={lang} title="Blog — Michał Mleczko" description={t.lead} jsonLd={blogJsonLd} alternates={hasOther ? { [other]: indexUrl(other) } : undefined}>
+  <section class="container blog-hero">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h1>{t.heading}<br><span class="accent">{t.headingAccent}</span></h1>
+    <p class="blog-lead">{t.lead}</p>
+  </section>
+  <section class="container post-list" aria-label={t.posts}>
+    {posts.map((post) => (
+      <article class="post-card">
+        <p class="post-meta"><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time> · {readingMinutes(post.body)} {t.minutes}</p>
+        <h2><a href={postUrl(post)}>{post.data.title}</a></h2>
+        <p>{post.data.description}</p>
+        <ul class="tags">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>
+        <a class="text-link" href={postUrl(post)} aria-label={`${t.readLabel}: ${post.data.title}`}>{t.read} <span aria-hidden="true">→</span></a>
+      </article>
+    ))}
+    {lang === 'en' && <p class="post-more">{t.moreOtherLang} <a href={indexUrl('pl')} hreflang="pl">{t.moreOtherLangLink} →</a></p>}
+  </section>
+</Base>

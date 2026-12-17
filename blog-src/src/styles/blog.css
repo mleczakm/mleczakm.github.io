@@ -61,6 +61,12 @@
 .post-cta .button{justify-self:start;margin-top:6px;background:var(--amber);border-color:var(--amber)}
 .post-cta .button:hover{background:#b45309}
 
+.language-link{font-size:13px;font-weight:750;letter-spacing:.6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--green)!important}
+.post-translation{font-size:14px;font-weight:650}
+.post-translation a{color:var(--green)}
+.post-more{font-size:15px;color:var(--muted)}
+.post-more a{color:var(--green);font-weight:650}
+
 @media(max-width:650px){
   .blog-nav{gap:14px}
   .blog-nav .button{display:none}
