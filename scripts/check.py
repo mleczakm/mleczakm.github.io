@@ -39,7 +39,7 @@ for file, page in pages.items():
         if target.is_dir(): target=target/'index.html'
         assert target.exists(), f'{file}: missing target {ref}'
         if u.fragment and target.suffix=='.html':
-            assert u.fragment in Page(target).ids, f'{file}: missing fragment {ref}'
+            assert unquote(u.fragment) in Page(target).ids, f'{file}: missing fragment {ref}'
     print(f'OK links and unique IDs: {file}')
 for lang, file in [('pl','index.html'),('en','en/index.html')]:
     p=pages[file]; tags=p.tags

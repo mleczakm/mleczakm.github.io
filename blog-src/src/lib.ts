@@ -26,8 +26,9 @@ export async function translationOf(post: Post): Promise<Post | undefined> {
 export const formatDate = (date: Date, lang: Lang = 'pl') =>
   date.toLocaleDateString(lang === 'pl' ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' });
 
-/** ~200 words per minute of technical reading; code blocks count as text. */
-export const readingMinutes = (body = '') => Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 200));
+/** ~200 words per minute of technical reading; code blocks count as text, figures (SVG, images) do not. */
+export const readingMinutes = (body = '') =>
+  Math.max(1, Math.round(body.replace(/<figure[\s\S]*?<\/figure>/g, ' ').split(/\s+/).filter(Boolean).length / 200));
 
 export const ui = {
   pl: {
