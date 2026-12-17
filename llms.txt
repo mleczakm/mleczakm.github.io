@@ -9,7 +9,7 @@
 - [BezReszty organizer verification](https://mleczakm.github.io/platnosci-blik/#weryfikacja)
 - [Blog (Polish)](https://mleczakm.github.io/blog/) — production engineering notes; RSS: https://mleczakm.github.io/blog/rss.xml
 - [Blog (English)](https://mleczakm.github.io/blog/en/) — translated articles; RSS: https://mleczakm.github.io/blog/en/rss.xml
-- [Kiddo on Swoole: scheduler, coroutines and memory leaks (English)](https://mleczakm.github.io/blog/en/kiddo-swoole-scheduler-coroutines/) — Polish original: https://mleczakm.github.io/blog/kiddo-swoole-scheduler-coroutines/
+- [Kiddo on Swoole: scheduler, coroutines and memory leaks (English)](https://mleczakm.github.io/blog/en/kiddo-on-swoole-scheduler-coroutines/) — Polish original: https://mleczakm.github.io/blog/kiddo-swoole-scheduler-coroutines/
 
 ## Focus
 - Business AI: process discovery, focused pilots, MCP/API integrations, access controls, human confirmation, team onboarding and ongoing operation.

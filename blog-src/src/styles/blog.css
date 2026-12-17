@@ -29,7 +29,7 @@
 @media(max-width:1179px){.toc{max-width:780px;width:100%;margin-inline:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px}}
 .toc-title{font-size:12px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase;color:var(--green);margin-bottom:8px}
 .toc ol{margin:0;padding-left:20px;display:grid;gap:6px;color:#5b6d86}
-.toc a{color:#414e60;line-height:1.4;display:inline-block}
+.toc a{color:#414e60;line-height:1.4;display:block}
 .toc a:hover{color:var(--green)}
 
 .prose{max-width:780px;width:100%;margin-inline:auto;font-size:17.5px;line-height:1.75;color:#1e293b;min-width:0}

@@ -5,6 +5,7 @@ pubDate: 2026-11-28
 tags: ['PHP', 'Symfony', 'Swoole', 'Coroutines', 'Scheduler', 'Open source']
 featured: true
 lang: en
+translationOf: 'kiddo-swoole-scheduler-coroutines'
 ---
 
 [Kiddo](https://github.com/mleczakm/kiddo) is an open-source booking and management system for children's workshops. In production it runs as [Warsztatownia Sensoryczna](https://warsztatowniasensoryczna.pl). Parents sign their children up for classes, buy passes and pay by BLIK phone transfer, with no payment provider in between. Kiddo reads the bank notifications from an IMAP mailbox itself, matches payments by their payment code, sends reminders and expires unpaid bookings.

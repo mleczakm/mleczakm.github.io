@@ -72,7 +72,7 @@ for file in blog_pages:
         assert target in pages, f'{file}: hreflang {code} points to missing {path}'
         if code not in ('x-default',lang): assert alternates(pages[target]).get(lang)=='/'+file.removesuffix('index.html'), f'{file}: {path} does not link back'
 for feed in ('blog/rss.xml','blog/en/rss.xml'): assert ET.parse(ROOT/feed).getroot().find('./channel/item') is not None, f'{feed}: no items'
-assert 'blog/en/kiddo-swoole-scheduler-coroutines/index.html' in blog_pages, 'English Kiddo article not built'
+assert 'blog/en/kiddo-on-swoole-scheduler-coroutines/index.html' in blog_pages, 'English Kiddo article not built'
 ET.parse(ROOT/'blog/sitemap.xml')
 print(f'OK blog: {len(blog_pages)} pages, canonical URLs, JSON-LD, RSS and sitemap')
 assert 'weryfikacja' in pages['platnosci-blik/index.html'].ids
