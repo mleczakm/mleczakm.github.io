@@ -1,0 +1,57 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { formatDate, publishedPosts, readingMinutes, type Post } from '../lib';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+  inLanguage: post.data.lang,
+  keywords: post.data.tags.join(', '),
+  mainEntityOfPage: url,
+  author: { '@type': 'Person', name: 'Michał Mleczko', url: 'https://mleczakm.github.io/', sameAs: ['https://github.com/mleczakm'] },
+};
+---
+<Base title={`${post.data.title} — Michał Mleczko`} description={post.data.description} type="article" published={post.data.pubDate} modified={post.data.updatedDate} jsonLd={jsonLd}>
+  <article class="post container">
+    <header class="post-header">
+      <p class="eyebrow"><a href={import.meta.env.BASE_URL}>← Blog</a></p>
+      <h1>{post.data.title}</h1>
+      <p class="post-lead">{post.data.description}</p>
+      <p class="post-meta">
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, post.data.lang)}</time>
+        {post.data.updatedDate && <> · aktualizacja <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate, post.data.lang)}</time></>}
+        · {readingMinutes(post.body)} min czytania
+      </p>
+      <ul class="tags">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul>
+    </header>
+    <div class="post-grid">
+      {toc.length > 2 && (
+        <nav class="toc" aria-label="Spis treści">
+          <p class="toc-title">Spis treści</p>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
+      <div class="prose"><Content /></div>
+    </div>
+    <aside class="post-cta">
+      <p class="eyebrow">WSPÓŁPRACA</p>
+      <h2>Masz proces albo aplikację, <span class="accent">która mogłaby działać lepiej?</span></h2>
+      <p>Projektuję i buduję systemy, które zastępują ręczną pracę: płatności BLIK bez operatora, rezerwacje, automatyzacje i agentów AI. Pomagam też porządkować istniejące aplikacje: wydajność, wycieki pamięci, kolejki i obserwowalność.</p>
+      <a class="button" href="/#contact">Umów bezpłatną konsultację <span aria-hidden="true">↗</span></a>
+    </aside>
+  </article>
+</Base>

@@ -2,3 +2,8 @@
 .idea/
 __pycache__/
 *.pyc
+# Generated in CI (.github/workflows/pages.yml): python3 scripts/build.py and the Astro blog build.
+/index.html
+/en/index.html
+/blog/
+/_site/

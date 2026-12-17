@@ -1,20 +1,39 @@
 # Michał Mleczko — portfolio
 
-Static Polish/English portfolio: business AI implementation, MCP integrations, commerce and WordPress-to-static migrations. Published by GitHub Pages from this repository.
+Static Polish/English portfolio and blog: business AI implementation, MCP integrations, commerce and WordPress-to-static migrations. Built and published to GitHub Pages by GitHub Actions.
 
 - `/` — Polish portfolio.
 - `/en/` — complete English portfolio; language switching preserves the section.
 - `/platnosci-blik/` — BLIK landing page in the same design system, with its permanent URL preserved. Includes BezReszty and its phone + mObywatel organizer verification process.
+- `/blog/` — Polish blog built with [Astro](https://astro.build) from `blog-src/`, with RSS (`/blog/rss.xml`) and its own sitemap (`/blog/sitemap.xml`, listed in `robots.txt`).
+
+## Blog
+
+Posts are Markdown files in `blog-src/src/content/posts/` (front matter: `title`, `description`, `pubDate`, optional `updatedDate`, `tags`, `draft`). The file name is the URL slug.
+
+```sh
+cd blog-src
+npm ci
+npm run dev      # http://localhost:4321/blog/ — root /assets are served by a dev middleware
+npm run build    # writes ../blog/ (git-ignored; CI builds it on deploy)
+```
+
+The `blog/` output is built in CI and git-ignored. The blog reuses `assets/site.css` (tokens, header, footer, buttons, Manrope); blog-only styles live in `blog-src/src/styles/blog.css`. Run `python3 scripts/check.py` afterwards: it also checks blog links, canonical URLs, JSON-LD, RSS and sitemap.
 
 ## Develop
 
 ```sh
 python3 scripts/build.py
+(cd blog-src && npm ci && npm run build)
 python3 scripts/check.py
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Visit `http://127.0.0.1:4173/`. No JavaScript framework, package install or build service is needed to serve the site. `scripts/build.py` (Python standard library) is the source for both language pages; edit copy and markup there, then regenerate. Generated HTML is committed so GitHub Pages serves complete content without client rendering. Styling and behavior are shared in `assets/site.css` and `assets/site.js`.
+Visit `http://127.0.0.1:4173/`. `scripts/build.py` (Python standard library) is the source for both language pages; edit copy and markup there. Its output (`index.html`, `en/index.html`) and the blog output (`blog/`) are generated, not committed. Styling and behavior are shared in `assets/site.css` and `assets/site.js`.
+
+## Deploy
+
+GitHub Actions builds and publishes the site (`.github/workflows/pages.yml`; repository Settings → Pages → Source: **GitHub Actions**). Every push to `main` runs `scripts/build.py`, the Astro blog build and `scripts/check.py`, then `scripts/assemble.sh` copies only the publishable files into `_site/`, which is deployed to Pages. Pull requests run the same build and checks without deploying. A failed check blocks the deploy, so the live site keeps the previous version.
 
 The BLIK landing page is maintained directly in `platnosci-blik/index.html`. It uses the shared `assets/site.css` design system plus page-specific `assets/blik.css` and `assets/blik.js` (mobile menu, 2% commission calculator, consultation scheduler, Formspree form with validation and timeout); no Tailwind or external CDN. Its pricing applies to the commerce offering; BezReszty's separate 0% application commission is explicitly distinguished.
 

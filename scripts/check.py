@@ -23,7 +23,11 @@ class Page(HTMLParser):
             if a.get(key): self.refs.append(a[key])
         if tag=='img': assert 'alt' in a, f'{self.path}: image missing alt'
 
-pages={p: Page(ROOT/p) for p in ('index.html','en/index.html','platnosci-blik/index.html')}
+for generated in ('index.html','en/index.html'):
+    assert (ROOT/generated).is_file(), f'{generated} not generated. Run: python3 scripts/build.py'
+blog_pages=sorted(str(p.relative_to(ROOT)) for p in (ROOT/'blog').rglob('index.html'))
+assert 'blog/index.html' in blog_pages and len(blog_pages)>1, 'Blog not built. Run: cd blog-src && npm ci && npm run build'
+pages={p: Page(ROOT/p) for p in ('index.html','en/index.html','platnosci-blik/index.html',*blog_pages)}
 for file, page in pages.items():
     assert not page.duplicate, (file, page.duplicate)
     for ref in page.refs:
@@ -50,6 +54,16 @@ for lang, file in [('pl','index.html'),('en','en/index.html')]:
     assert not any(t=='script' and a.get('src','').startswith('https:') for t,a in tags), 'Unexpected external runtime'
     for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',p.path.read_text(),re.S): json.loads(m)
 assert pages['index.html'].ids==pages['en/index.html'].ids, 'Language section IDs differ'
+for file in blog_pages:
+    tags=pages[file].tags
+    assert sum(t=='h1' for t,a in tags)==1, f'{file}: expected one h1'
+    canonical=next(a['href'] for t,a in tags if t=='link' and a.get('rel')=='canonical')
+    assert canonical=='https://mleczakm.github.io/'+file.removesuffix('index.html'), f'{file}: canonical {canonical}'
+    for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',pages[file].path.read_text(),re.S): json.loads(m)
+    if file!='blog/index.html': assert '/'+file.removesuffix('index.html') in pages['blog/index.html'].refs, f'{file} missing from blog index'
+    assert '/blog/' in pages['index.html'].refs and '/blog/' in pages['en/index.html'].refs, 'Portfolio does not link the blog'
+for feed in ('blog/rss.xml','blog/sitemap.xml'): ET.parse(ROOT/feed)
+print(f'OK blog: {len(blog_pages)} pages, canonical URLs, JSON-LD, RSS and sitemap')
 assert 'weryfikacja' in pages['platnosci-blik/index.html'].ids
 for asset in re.findall(r"url\(['\"]?(/[^)'\"]+)", (ROOT/'assets/site.css').read_text()):
     assert (ROOT/asset.lstrip('/')).is_file(), f'Missing CSS asset: {asset}'
