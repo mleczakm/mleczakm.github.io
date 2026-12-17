@@ -13,6 +13,9 @@ const base = import.meta.env.BASE_URL;
 /** Polish posts live at /blog/<slug>/, English translations at /blog/en/<english-slug>/ (frontmatter `translationOf` names the original). */
 export const postUrl = (post: Post) => `${base}${post.id}/`;
 export const indexUrl = (lang: Lang) => (lang === 'pl' ? base : `${base}en/`);
+/** Social image (1200×630, generated at build time by pages/og/) — path under /blog/og/, so a post's card is /blog/og/<post id>.png. */
+export const indexCardSlug = (lang: Lang) => (lang === 'pl' ? 'index' : 'en/index');
+export const cardUrl = (slug: string) => `${base}og/${slug}.png`;
 export const feedUrl = (lang: Lang) => `${indexUrl(lang)}rss.xml`;
 export const homeUrl = (lang: Lang) => (lang === 'pl' ? '/' : '/en/');
 /** Groups an article with its translations: the Polish original's id. */

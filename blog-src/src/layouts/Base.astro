@@ -1,7 +1,7 @@
 ---
 import Mark from '../components/Mark.astro';
 import '../styles/blog.css';
-import { feedUrl, homeUrl, indexUrl, ui, type Lang } from '../lib';
+import { cardUrl, feedUrl, homeUrl, indexCardSlug, indexUrl, ui, type Lang } from '../lib';
 
 interface Props {
   title: string;
@@ -11,17 +11,19 @@ interface Props {
   modified?: Date;
   jsonLd?: Record<string, unknown>;
   lang?: Lang;
+  /** Slug of the generated social card under /blog/og/; defaults to the blog index card for the language. */
+  card?: string;
   /** Other-language versions of this page, as site-absolute paths (hreflang + language switch). */
   alternates?: Partial<Record<Lang, string>>;
 }
 
-const { title, description, type = 'website', published, modified, jsonLd, lang = 'pl', alternates } = Astro.props;
+const { title, description, type = 'website', published, modified, jsonLd, lang = 'pl', alternates, card } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'pl' ? 'en' : 'pl';
 const abs = (path: string) => new URL(path, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const base = import.meta.env.BASE_URL;
-const image = new URL(`/assets/social-${lang}.png`, Astro.site).href;
+const image = new URL(cardUrl(card ?? indexCardSlug(lang)), Astro.site).href;
 ---
 <!doctype html>
 <html lang={t.htmlLang}>
@@ -30,10 +32,10 @@ const image = new URL(`/assets/social-${lang}.png`, Astro.site).href;
 <title>{title}</title>
 <meta name="description" content={description}><meta name="author" content="Michał Mleczko"><meta name="theme-color" content="#f8fafc">
 <link rel="canonical" href={canonical}>
-<meta property="og:type" content={type}><meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={canonical}><meta property="og:locale" content={t.locale}><meta property="og:image" content={image}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content={type}><meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={canonical}><meta property="og:locale" content={t.locale}><meta property="og:image" content={image}><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content={title}>
 {published && <meta property="article:published_time" content={published.toISOString()} />}
 {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content={title}><meta name="twitter:description" content={description}><meta name="twitter:image" content={image}>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content={title}><meta name="twitter:description" content={description}><meta name="twitter:image" content={image}><meta name="twitter:image:alt" content={title}>
 {alternates && <link rel="alternate" hreflang={lang} href={canonical} />}
 {alternates && Object.entries(alternates).map(([code, path]) => <link rel="alternate" hreflang={code} href={abs(path)} />)}
 {alternates && <link rel="alternate" hreflang="x-default" href={lang === 'pl' ? canonical : abs(alternates.pl ?? canonical)} />}

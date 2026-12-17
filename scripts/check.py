@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import json
 import re
+import struct
 import subprocess
 import xml.etree.ElementTree as ET
 
@@ -56,6 +57,7 @@ for lang, file in [('pl','index.html'),('en','en/index.html')]:
 assert pages['index.html'].ids==pages['en/index.html'].ids, 'Language section IDs differ'
 def alternates(page): return {a['hreflang']: urlsplit(a['href']).path for t,a in page.tags if t=='link' and a.get('rel')=='alternate' and a.get('hreflang')}
 assert '/blog/' in pages['index.html'].refs and '/blog/en/' in pages['en/index.html'].refs, 'Portfolio does not link the blog'
+og_seen={}
 for file in blog_pages:
     page=pages[file]; tags=page.tags
     lang='en' if file.startswith('blog/en/') else 'pl'
@@ -64,6 +66,11 @@ for file in blog_pages:
     canonical=next(a['href'] for t,a in tags if t=='link' and a.get('rel')=='canonical')
     assert canonical=='https://mleczakm.github.io/'+file.removesuffix('index.html'), f'{file}: canonical {canonical}'
     for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',page.path.read_text(),re.S): json.loads(m)
+    og=next(a['content'] for t,a in tags if t=='meta' and a.get('property')=='og:image')  # every blog page has its own generated card
+    assert og.startswith('https://mleczakm.github.io/blog/og/'), f'{file}: og:image {og}'
+    assert og not in og_seen, f'{file}: og:image shared with {og_seen[og]}'; og_seen[og]=file
+    png=(ROOT/og.removeprefix('https://mleczakm.github.io/')).read_bytes()
+    assert png[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',png[16:24])==(1200,630), f'{file}: og:image is not a 1200x630 PNG'
     index='blog/en/index.html' if lang=='en' else 'blog/index.html'
     if file not in ('blog/index.html','blog/en/index.html'): assert '/'+file.removesuffix('index.html') in pages[index].refs, f'{file} missing from {index}'
     alt=alternates(page)

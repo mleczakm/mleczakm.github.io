@@ -29,7 +29,7 @@ const jsonLd = {
   author: { '@type': 'Person', name: 'Michał Mleczko', url: 'https://mleczakm.github.io/', sameAs: ['https://github.com/mleczakm'] },
 };
 ---
-<Base lang={lang} alternates={alternates} title={`${post.data.title} — Michał Mleczko`} description={post.data.description} type="article" published={post.data.pubDate} modified={post.data.updatedDate} jsonLd={jsonLd}>
+<Base lang={lang} card={post.id} alternates={alternates} title={`${post.data.title} — Michał Mleczko`} description={post.data.description} type="article" published={post.data.pubDate} modified={post.data.updatedDate} jsonLd={jsonLd}>
   <article class="post container">
     <header class="post-header">
       <p class="eyebrow"><a href={indexUrl(lang)}>← {t.blog}</a></p>
