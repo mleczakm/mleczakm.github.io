@@ -1,0 +1,225 @@
+:root {
+  --ink: #32204f;
+  --text: #554966;
+  --purple: #7437bd;
+  --paper: #fffbf3;
+  --lilac: #f5f0ff;
+  --display: "Baloo 2 Variable", "Nunito Variable", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font: 550 17px/1.55 "Nunito Variable", sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ol { margin: 0 }
+[hidden], dialog:not([open]) { display: none }
+html:has(dialog:modal) { overflow: hidden }
+.symbols { position: absolute; width: 0; height: 0 }
+svg { width: 1.3em; height: 1.3em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round }
+h1, h2, h3, .brand { font-family: var(--display); font-weight: 800; line-height: 1.1; letter-spacing: -.025em }
+h2 { font-size: clamp(32px,3.35vw,46px) }
+h3 { font-size: 25px }
+p { color: var(--text) }
+a { color: var(--purple); font-weight: 800; text-underline-offset: .17em }
+button, input { font: inherit; color: inherit; border: 0; background: none; padding: 0 }
+button, summary { cursor: pointer }
+:focus-visible { outline: 3px solid #aa5705; outline-offset: 4px }
+.wrap { width: min(86%,1190px); margin-inline: auto }
+header, footer, nav, .brand, .outline, .primary, .badge, .signup, label, .privacy, .about a, .options { display: flex; align-items: center }
+header, footer { justify-content: space-between }
+header { position: relative; z-index: 1; padding-block: 27px }
+nav { gap: clamp(26px,3vw,48px); font-size: 16px }
+nav a, footer a, .brand { color: var(--ink); text-decoration: none }
+nav a:hover, footer a:hover { color: var(--purple) }
+.brand { font-size: 29px; gap: 11px; white-space: nowrap }
+.outline, .primary {
+  display: inline-flex; gap: 12px; justify-content: center; padding: 0 23px;
+  min-height: 48px; border-radius: 40px; font-size: 16px; font-weight: 850;
+  line-height: 1.25; text-decoration: none; white-space: nowrap;
+}
+.outline { color: #692daa; border: 1.6px solid var(--purple) }
+.outline:hover { background: #efe4ff }
+.primary {
+  background: #7437bd linear-gradient(110deg,#8341ce,#6829b4); color: #fff; min-height: 55px;
+  box-shadow: 0 6px 16px #6228af26, inset 0 -3px 0 #41117836;
+}
+.primary:hover { background: #6225a7 }
+.primary svg, .outline svg { stroke-width: 2.4 }
+main { overflow: clip }
+.hero { position: relative; display: flex; align-items: center; padding: 35px 0 98px; min-height: clamp(560px,44vw,660px) }
+.intro { position: relative; z-index: 1; width: 48% }
+.art {
+  position: absolute; top: 45%; transform: translateY(-50%); left: 44.5%; width: 66%; height: auto;
+  pointer-events: none; mix-blend-mode: multiply;
+  mask-image: linear-gradient(to right,transparent,#000 13%,#000 89%,transparent),
+              linear-gradient(transparent, #000 7%,#000 88%,transparent 100%);
+  mask-composite: intersect;
+}
+.badge {
+  display: inline-flex; gap: 9px; background: #eee5fd; color: #6a32ac;
+  padding: 6px 15px; border-radius: 20px; font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .075em;
+}
+.badge svg { width: 21px; height: 21px }
+.badge span { color: #9865d4 }
+h1 { font-size: clamp(46px,5.32vw,74px); line-height: .99; letter-spacing: -.035em; margin: 23px 0 26px }
+h1 strong { display: inline-block; position: relative; font-weight: inherit; color: var(--purple) }
+h1 svg { position: absolute; left: 4%; width: 95%; height: .23em; bottom: -.16em; color: #ffbc37 }
+.lead { font-size: clamp(18px,1.42vw,21px); line-height: 1.52; max-width: 25em; font-weight: 600 }
+form, noscript .primary { margin-top: 29px }
+.signup {
+  width: 100%; max-width: 528px; background: white; padding: 6px;
+  border: 1px solid #e8deee; box-shadow: 0 9px 30px #54257510; border-radius: 45px;
+}
+label { flex: 1; min-width: 0; padding: 0 12px 0 17px; gap: 12px; color: #877997 }
+label svg { stroke-width: 1.7 }
+input { font-size: 16px; width: 100%; min-width: 0; color: var(--ink); height: 48px; font-weight: 650 }
+input:focus-visible { outline: 0 }
+.signup:has(input:focus-visible) { outline: 3px solid #9857d6; outline-offset: 2px }
+input::placeholder { opacity: 1; color: #776d86 }
+.privacy { color: #71647e; font-weight: 650; gap: 7px; margin: 13px 0 0 9px; font-size: 13px }
+.privacy svg { width: 16px; height: 16px }
+#blad:not(:empty) { font-size: 15px; margin: 10px 0 0 10px; color: #a02236; font-weight: 700 }
+.steps { background: var(--lilac); padding: 36px 0 64px; position: relative; text-align: center; scroll-margin-top: 48px }
+.wave { width: 100%; height: 60px; color: var(--lilac); position: absolute; bottom: calc(100% - 1px); left: 0 }
+.steps h2 { display: flex; gap: 18px; align-items: center; justify-content: center }
+.steps h2 svg { color: #ffb526; width: .87em; height: .95em }
+.steps h2 svg:last-child { transform: scaleX(-1) }
+.steps ol { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin: 39px auto 34px; counter-reset: steps; max-width: 1090px }
+.steps li { position: relative; counter-increment: steps }
+.icon {
+  width: 82px; height: 82px; display: grid; place-items: center; position: relative;
+  color: #7438b8; background: #e4d3ff; border-radius: 50%; margin: 0 auto 20px;
+}
+.icon svg { width: 40px; height: 40px }
+.icon::before {
+  content: counter(steps); border-radius: 50%; width: 29px; height: 29px;
+  font-weight: 900; font-size: 16px; line-height: 29px; position: absolute; top: -3px; left: -9px;
+  color: white; background: #7438b8; box-shadow: 0 0 0 4px var(--lilac);
+}
+li:nth-child(2) .icon { color: #cb650b; background: #ffe5b8 }
+li:nth-child(2) .icon::before { background: #ce6100 }
+li:nth-child(3) .icon { color: #217f78; background: #c1eede }
+li:nth-child(3) .icon::before { background: #217f78 }
+.steps li:not(:last-child)::after {
+  content: ''; position: absolute; width: calc(100% - 124px); height: 44px;
+  top: 22px; left: calc(50% + 78px);
+  background: url('sciezka.svg') center/100% 100% no-repeat;
+}
+.steps li:nth-child(2)::after { transform: scaleY(-1) }
+.steps p { margin: 10px auto 0; max-width: 305px }
+.about { display: flex; gap: 10%; align-items: center; justify-content: center; padding: 88px 0 }
+.about img { width: min(26%,214px); height: auto; border-radius: 32px; box-shadow: 0 0 0 7px #fff,0 20px 50px #43167a40; transform: rotate(-5deg) }
+.about div { max-width: 560px }
+.about p { margin-top: 12px }
+.about h3, .about a { margin-top: 25px }
+.about a { gap: 8px }
+.faq { max-width: 840px; padding: 35px 0 84px }
+.faq h2 { text-align: center; margin-bottom: 30px }
+details { border-bottom: 1px solid #e8deee; padding: 19px 0 }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; list-style: none; font-weight: 850; font-size: 19px }
+summary::-webkit-details-marker { display:none }
+summary::after { content: '+'; color: var(--purple); font-size: 27px; line-height: 1 }
+details[open] summary::after { content: '−' }
+details p { margin: 12px 32px 0 0 }
+footer { border-top: 1px solid #e8deee; padding: 25px 0 38px; font-size: 15px }
+footer .brand { font-size: 21px }
+dialog {
+  width: min(94%,530px); max-width: none; max-height: 92vh; max-height: 92dvh;
+  color: var(--ink); border: none; padding: 0; border-radius: 28px;
+  background: var(--paper); box-shadow: 0 24px 80px #24113340; font-size: 16px;
+  overscroll-behavior: contain;
+}
+dialog[open]:not(:modal) { position: relative; max-height: none; margin: 0 auto 60px }
+dialog::backdrop { background: #27173c99; backdrop-filter: blur(5px) }
+.invitation { padding: 26px 34px 32px; text-align: center }
+.close:not([hidden]) { position: absolute; top: 12px; right: 12px; border-radius: 50%; width: 40px; height: 40px; display: grid; place-items: center }
+.close:hover { background: var(--lilac) }
+dialog h2 { font-size: 34px }
+dialog h3 { font-size: 22px; margin: 22px 0 6px }
+dialog p { margin-top: 6px; line-height: 1.4; overflow-wrap: anywhere }
+#konto { color: var(--purple); font-weight: 800 }
+.options, dialog .primary { margin-top: 14px; gap: 10px; justify-content: center }
+dialog .primary { min-height: 49px; width: 100% }
+dialog .outline { padding: 0 12px; flex: 1; gap: 8px }
+.tip { padding: 14px; font-size: 14px; background: var(--lilac); border-radius: 16px; margin-top: 19px }
+@media (prefers-reduced-motion:no-preference) {
+  html { scroll-behavior: smooth }
+  .primary, .outline { transition: transform .18s }
+  .primary:hover, .outline:hover { transform: translateY(-2px) }
+}
+@media (max-width: 1120px) {
+  .wrap { width: 90% }
+  .intro { width: 50% }
+  .art { width: 63%; left: 46% }
+  .signup .primary { padding: 0 17px; gap: 8px }
+  .lead { max-width: 23em }
+  .hero { min-height: 510px }
+}
+@media (max-width: 920px) {
+  header { padding-block: 21px }
+  .brand { font-size: 24px; gap: 7px }
+  .brand img { width: 42px; height: 42px }
+  nav { gap: 18px; font-size: 15px }
+  nav .outline { display: none }
+  .hero { min-height: 0; padding-block: 25px 78px }
+  .signup { max-width: 360px; display: grid; border-radius: 27px; padding: 5px }
+  .signup .primary { min-height: 48px }
+  .privacy { align-items: start; max-width: 315px }
+  .privacy svg { margin-top: 2px }
+  .lead { font-size: 17px }
+  form { margin-top: 19px }
+  .steps li:not(:last-child)::after { width: calc(100% - 98px); left: calc(50% + 65px) }
+  .steps p { font-size: 16px }
+  .about div { width: 58% }
+}
+@media (max-width: 740px) {
+  .wrap { width: 89% }
+  header { padding-block: 16px }
+  .brand { font-size: 22px }
+  nav a:not(:last-child) { display: none }
+  nav .outline { display: flex; min-height: 40px; padding: 0 14px; font-size: 14px }
+  nav .outline svg { display: none }
+  .hero { flex-direction: column; padding: 22px 0 45px; text-align: center }
+  .intro { width: 100% }
+  h1 { font-size: clamp(35px,10.45vw,58px); margin: 19px 0 }
+  .badge { font-size: 11px; padding: 5px 13px; gap: 7px }
+  .lead { margin: auto; text-wrap: pretty; max-width: 25em }
+  .art { position: static; transform: none; width: min(116%,560px); margin: 18px 0 -3px }
+  .signup { margin: auto; max-width: 455px; display: flex; border-radius: 40px }
+  .signup .primary { padding: 0 15px; font-size: 14px }
+  label { padding: 0 8px; gap: 8px }
+  input { font-size: 16px }
+  .privacy { text-align: left; width: fit-content; margin: 12px auto 0; font-size: 12px; max-width: 100%; justify-content: center }
+  .steps { padding: 20px 0 44px }
+  .steps h2 { gap: 6px; font-size: clamp(25px,6.6vw,34px) }
+  .steps ol { grid-template-columns: 1fr; max-width: 410px; text-align: left }
+  .steps li { padding-left: 87px }
+  .steps li::after { display: none }
+  .icon { position: absolute; top: 3px; left: 6px; width: 60px; height: 60px }
+  .icon svg { width: 31px; height: 31px }
+  .icon::before { width: 23px; height: 23px; line-height: 23px; font-size: 14px }
+  .steps p { margin: 5px 0 0 }
+  h3 { font-size: 23px }
+  .about { flex-direction: column-reverse; gap: 40px; padding: 55px 0 }
+  .about div { width: 100% }
+  .about img { width: 176px }
+  .faq { padding: 20px 0 55px }
+  summary { font-size: 17px }
+  footer, footer .brand { font-size: 15px }
+  footer .brand img { width: 30px; height: 30px }
+  .invitation { padding: 24px 18px }
+  .options { flex-wrap: wrap }
+  dialog .outline { font-size: 15px; padding: 0 9px }
+}
+@media (max-width: 460px) {
+  .signup { display: grid; border-radius: 26px }
+  .signup .primary { font-size: 16px }
+  label { padding-inline: 15px }
+  .privacy { max-width: 295px }
+  nav .outline { display: none }
+  nav a:nth-child(2) { display: inline; font-size: 14px; color: var(--purple) }
+}
+@media (max-width: 365px) {
+  header .brand { font-size: 19px }
+  .brand img { width: 34px; height: 34px }
+  nav a:nth-child(2) { font-size: 13px }
+}

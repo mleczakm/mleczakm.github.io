@@ -28,7 +28,8 @@ for generated in ('index.html','en/index.html'):
     assert (ROOT/generated).is_file(), f'{generated} not generated. Run: python3 scripts/build.py'
 blog_pages=sorted(str(p.relative_to(ROOT)) for p in (ROOT/'blog').rglob('index.html'))
 assert 'blog/index.html' in blog_pages and len(blog_pages)>1, 'Blog not built. Run: cd blog-src && npm ci && npm run build'
-pages={p: Page(ROOT/p) for p in ('index.html','en/index.html','platnosci-blik/index.html',*blog_pages)}
+tester_page = 'aplikacje/szkatulka-bajek/index.html'
+pages={p: Page(ROOT/p) for p in ('index.html','en/index.html','platnosci-blik/index.html',tester_page,*blog_pages)}
 for file, page in pages.items():
     assert not page.duplicate, (file, page.duplicate)
     for ref in page.refs:
@@ -42,6 +43,14 @@ for file, page in pages.items():
         if u.fragment and target.suffix=='.html':
             assert unquote(u.fragment) in Page(target).ids, f'{file}: missing fragment {ref}'
     print(f'OK links and unique IDs: {file}')
+for link in (
+    'https://groups.google.com/g/testerzy---szkatuka-bajek',
+    'https://play.google.com/apps/testing/pl.szkatulka.bajek',
+    'https://play.google.com/store/apps/details?id=pl.szkatulka.bajek',
+):
+    assert link in pages[tester_page].refs, f'Missing invitation link: {link}'
+subprocess.run(['node', '--check', str((ROOT / tester_page).with_name('testy.js'))], check=True)
+
 for lang, file in [('pl','index.html'),('en','en/index.html')]:
     p=pages[file]; tags=p.tags
     assert next(a['lang'] for t,a in tags if t=='html')==lang
