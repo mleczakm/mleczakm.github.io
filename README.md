@@ -5,7 +5,7 @@ Static Polish/English portfolio and blog: business AI implementation, MCP integr
 - `/` — Polish portfolio.
 - `/en/` — complete English portfolio; language switching preserves the section.
 - `/platnosci-blik/` — BLIK landing page in the same design system, with its permanent URL preserved. Includes BezReszty and its phone + mObywatel organizer verification process.
-- `/aplikacje/szkatulka-bajek/` — Android closed testing instructions. “Zostań testerem” opens the instructions directly without collecting an email address. Google Groups and Google Play handle enrollment. The [manual invitation template](templates/szkatulka-bajek.eml) stays outside the Pages build.
+- `/aplikacje/szkatulka-bajek/` — Android closed testing instructions. “Zostań testerem” opens the instructions directly without collecting an email address. Google Groups and Google Play handle enrollment. The separate contact and bug form at the bottom uses Formspree (`xaejlvrw`) through `@formspree/ajax` from unpkg, with a native POST fallback. The [manual invitation template](templates/szkatulka-bajek.eml) stays outside the Pages build.
 - `/blog/` — Polish blog built with [Astro](https://astro.build) from `blog-src/`, with RSS (`/blog/rss.xml`) and its own sitemap (`/blog/sitemap.xml`, listed in `robots.txt`).
 
 ## Blog

@@ -125,6 +125,34 @@ summary::-webkit-details-marker { display:none }
 summary::after { content: '+'; color: var(--purple); font-size: 27px; line-height: 1 }
 details[open] summary::after { content: '−' }
 details p { margin: 12px 32px 0 0 }
+.contact { background: var(--lilac); padding: 64px 0 72px }
+.contact .wrap { max-width: 640px }
+.contact h2, .contact h2 + p { text-align: center }
+.contact h2 + p { margin: 10px 0 30px }
+form { display: grid; gap: 8px }
+fieldset { border: 0; padding: 0; margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 10px }
+legend, form > label { font-weight: 850; font-size: 16px; padding: 0 }
+legend { margin-bottom: 8px }
+form > label { margin-top: 10px }
+form small { font-weight: 600; font-size: 14px; color: var(--text) }
+fieldset label { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 18px; border-radius: 40px; background: #fff; border: 1.6px solid #8f7ba8; font-weight: 750; cursor: pointer }
+fieldset label:has(:checked) { background: #efe4ff; border-color: var(--purple); color: #692daa }
+[type="radio"] { width: 18px; height: 18px; margin: 0; accent-color: var(--purple) }
+form > input:not(.trap), textarea { width: 100%; min-height: 52px; padding: 13px 16px; border: 1.6px solid #8f7ba8; border-radius: 16px; background: #fff; color: var(--ink); font: inherit }
+textarea { resize: vertical; min-height: 150px }
+::placeholder { color: #6f6380; opacity: 1 }
+[aria-invalid="true"] { border-color: #b3261e !important }
+form .hint { font-size: 14px; line-height: 1.45 }
+form .primary { margin: 14px 0 6px; justify-self: start; padding-inline: 30px }
+form .primary:disabled { opacity: .65; cursor: progress }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px }
+form [data-fs-error] { color: #b3261e; font-size: 14px; font-weight: 750 }
+/* The Formspree script marks what applies; until then nothing is shown. */
+.contact [data-fs-error]:not([data-fs-active]), .contact [data-fs-success]:not([data-fs-active]) { display: none }
+.contact .notice[data-fs-active] { margin-top: 20px; padding: 16px 20px; border-radius: 16px; font-size: 16px; font-weight: 750 }
+.contact .notice[data-fs-success] { background: #c1eede; color: #0f4d47 }
+.contact .notice[data-fs-error] { background: #fbdcd9; color: #7c1710 }
+footer { flex-wrap: wrap; gap: 10px 28px }
 footer { border-top: 1px solid #e8deee; padding: 25px 0 38px; font-size: 15px }
 footer .brand { font-size: 21px }
 dialog {

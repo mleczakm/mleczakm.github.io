@@ -43,7 +43,9 @@ for file, page in pages.items():
         if u.fragment and target.suffix=='.html':
             assert unquote(u.fragment) in Page(target).ids, f'{file}: missing fragment {ref}'
     print(f'OK links and unique IDs: {file}')
-assert not any(tag in ('form', 'input') for tag, _ in pages[tester_page].tags), 'Tester signup should not collect contact details'
+tester_forms = [attrs for tag, attrs in pages[tester_page].tags if tag == 'form']
+assert [(f.get('id'), f.get('action'), f.get('method')) for f in tester_forms] == [
+    ('kontakt-formularz', 'https://formspree.io/f/xaejlvrw', 'POST')], 'Only the contact form may collect details; tester signup must not'
 assert any(tag == 'a' and attrs.get('href') == '#instrukcja' and 'data-open' in attrs
            for tag, attrs in pages[tester_page].tags), 'Missing tester instructions link'
 for link in (

@@ -38,6 +38,7 @@
       <a href="#o-aplikacji">O aplikacji</a>
       <a href="#jak-dolaczyc">Jak dołączyć?</a>
       <a href="#pytania">FAQ</a>
+      <a href="#kontakt">Kontakt</a>
       <a class="outline" href="#instrukcja" data-open>Zostań testerem <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
   </header>
@@ -81,22 +82,22 @@
     </section>
     <section class="wrap about" id="o-aplikacji">
       <h2>Co kryje Szkatułka Bajek?</h2>
-      <p>Wybierz ekran, żeby zobaczyć go w powiększeniu.</p>
+      <p>Wybierz ekran, żeby zobaczyć go w powiększeniu. Na zrzutach są bajki przykładowe.</p>
       <div class="gallery">
         <figure>
-          <a href="ekran.webp"><img src="ekran.webp" width="435" height="773" loading="lazy" alt="Ekran główny z wyszukiwarką, szkatułką i sześcioma buźkami nastrojów"></a>
+          <a href="ekran.webp"><img src="ekran.webp" width="1080" height="2096" loading="lazy" alt="Ekran główny z wyszukiwarką, szkatułką i sześcioma buźkami nastrojów"></a>
           <figcaption><h3>Wybór nastroju</h3>Dziecko wybiera buźkę, a aplikacja losuje bajkę pasującą do jego nastroju.</figcaption>
         </figure>
         <figure>
-          <a href="biblioteka.webp"><img src="biblioteka.webp" width="1080" height="2096" loading="lazy" alt="Biblioteka z okładkami trzech bajek dostępnych offline"></a>
+          <a href="biblioteka.webp"><img src="biblioteka.webp" width="1080" height="2096" loading="lazy" alt="Biblioteka z okładkami przykładowych bajek dostępnych offline"></a>
           <figcaption><h3>Biblioteka</h3>Pobierz bajki w domu. W podróży możecie ich słuchać bez internetu.</figcaption>
         </figure>
         <figure>
-          <a href="odtwarzacz.webp"><img src="odtwarzacz.webp" width="1080" height="2096" loading="lazy" alt="Odtwarzacz z okładką „Bajek Pana Słonia”, kluczem snu i przyciskiem przyciemniania"></a>
+          <a href="odtwarzacz.webp"><img src="odtwarzacz.webp" width="1080" height="2096" loading="lazy" alt="Odtwarzacz z okładką przykładowej bajki „Śpiący Smok”, kluczem snu i przyciskiem przyciemniania"></a>
           <figcaption><h3>Klucz snu</h3>Ustaw czas na 15, 30 lub 45 minut. Pod koniec bajka łagodnie ucichnie.</figcaption>
         </figure>
         <figure>
-          <a href="rodzic.webp"><img src="rodzic.webp" width="1080" height="2340" loading="lazy" alt="Panel rodzica z katalogiem 55 bajek i opcjami pobierania"></a>
+          <a href="rodzic.webp"><img src="rodzic.webp" width="1080" height="2096" loading="lazy" alt="Panel rodzica z listą przykładowych bajek, wyszukiwarką i filtrem"></a>
           <figcaption><h3>Panel rodzica</h3>Wybierz bajki dostępne dla dziecka i zdecyduj, które pobrać na telefon.</figcaption>
         </figure>
       </div>
@@ -118,12 +119,40 @@
       </details>
       <details>
         <summary>Jak przekazać uwagi?</summary>
-        <p>Otwórz stronę Szkatułki Bajek w Sklepie Play i dodaj prywatną opinię dla dewelopera. Jeśli coś się nie udało, opisz, co się stało, i podaj model telefonu oraz wersję Androida.</p>
+        <p>Napisz przez <a href="#kontakt">formularz na tej stronie</a> albo dodaj w Sklepie Play prywatną opinię dla dewelopera. Jeśli coś się nie udało, opisz, co się stało, i podaj model telefonu oraz wersję Androida.</p>
       </details>
       <details>
         <summary>Jak zrezygnować z testów?</summary>
         <p>Na <a href="https://play.google.com/apps/testing/pl.szkatulka.bajek">stronie testu w Google Play</a> wybierz opcję rezygnacji. Możesz też odinstalować aplikację i opuścić <a href="https://groups.google.com/g/testerzy---szkatuka-bajek">grupę testerów</a>.</p>
       </details>
+    </section>
+    <section class="contact" id="kontakt" aria-labelledby="napisz">
+      <div class="wrap">
+        <h2 id="napisz">Napisz do nas</h2>
+        <p>Coś nie działa, masz pomysł albo pytanie? Daj znać.</p>
+        <form id="kontakt-formularz" action="https://formspree.io/f/xaejlvrw" method="POST">
+          <fieldset>
+            <legend>Czego dotyczy wiadomość?</legend>
+            <label><input type="radio" name="temat" value="Błąd" checked> Błąd</label>
+            <label><input type="radio" name="temat" value="Pomysł"> Pomysł</label>
+            <label><input type="radio" name="temat" value="Pytanie"> Pytanie</label>
+          </fieldset>
+          <label for="email">Twój e-mail</label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-blad" data-fs-field>
+          <span id="email-blad" data-fs-error="email">Sprawdź adres e-mail.</span>
+          <label for="telefon">Telefon i wersja Androida <small>(nieobowiązkowe)</small></label>
+          <input type="text" id="telefon" name="telefon" maxlength="120" placeholder="np. Galaxy S24, Android 16" data-fs-field>
+          <label for="wiadomosc">Wiadomość</label>
+          <textarea id="wiadomosc" name="message" rows="6" maxlength="4000" required aria-describedby="wiadomosc-blad wskazowka" data-fs-field></textarea>
+          <span id="wiadomosc-blad" data-fs-error="message">Napisz kilka słów.</span>
+          <p class="hint" id="wskazowka">Przy błędzie opisz, co było na ekranie i co się stało. Nie podawaj danych dziecka.</p>
+          <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="primary" type="submit" data-fs-submit-btn>Wyślij wiadomość</button>
+          <p class="hint">Wiadomość i adres e-mail odbieram przez usługę Formspree i używam ich tylko po to, żeby odpowiedzieć i poprawić aplikację. Możesz też napisać na <a href="mailto:do@mleczki.pl">do@mleczki.pl</a>.</p>
+        </form>
+        <div class="notice" role="status" data-fs-success>Dziękuję! Wiadomość dotarła. Odpiszę na podany adres.</div>
+        <div class="notice" role="alert" data-fs-error>Nie udało się wysłać wiadomości. Spróbuj ponownie albo napisz na do@mleczki.pl.</div>
+      </div>
     </section>
     <dialog open id="instrukcja" aria-labelledby="zaproszenie">
       <div class="invitation">
@@ -151,6 +180,11 @@
     <button type="button" class="close" aria-label="Zamknij podgląd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
     <img src="ekran.webp" loading="lazy" alt="">
   </dialog>
-  <footer class="wrap"><a class="brand" href="#start"><img src="szkatulka.svg" width="38" height="38" alt="">Szkatułka Bajek</a><a href="/">Michał Mleczko</a></footer>
+  <footer class="wrap"><a class="brand" href="#start"><img src="szkatulka.svg" width="38" height="38" alt="">Szkatułka Bajek</a><a href="https://bajki.mleczki.pl/polityka-prywatnosci.html">Polityka prywatności</a><a href="/">Michał Mleczko</a></footer>
+  <script>
+    window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+    formspree('initForm', { formElement: '#kontakt-formularz', formId: 'xaejlvrw' });
+  </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>
