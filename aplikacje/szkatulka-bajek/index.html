@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zostań testerem Szkatułki Bajek na Androida</title>
+  <meta name="description" content="Wypróbuj Szkatułkę Bajek na Androidzie. Dołącz do grupy testerów, potwierdź udział w Google Play i posłuchaj z dzieckiem bajek offline, bez reklam.">
+  <meta name="theme-color" content="#fffaf0">
+  <link rel="canonical" href="https://mleczakm.github.io/aplikacje/szkatulka-bajek/">
+  <meta property="og:title" content="Zostań testerem Szkatułki Bajek">
+  <meta property="og:description" content="Bajki do słuchania na Androidzie, bez reklam i bez internetu. Pomóż nam przetestować aplikację przed premierą.">
+  <meta property="og:image" content="https://mleczakm.github.io/aplikacje/szkatulka-bajek/podglad.webp">
+  <meta property="og:image:width" content="1794">
+  <meta property="og:image:height" content="876">
+  <meta property="og:image:alt" content="Szkatułka Bajek – rozświetlony zamek w otwartej szkatułce na tle nocnego nieba">
+  <meta property="og:url" content="https://mleczakm.github.io/aplikacje/szkatulka-bajek/">
+  <link rel="icon" href="szkatulka.svg">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="testy.js"></script>
+</head>
+<body id="start">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="stars" viewBox="0 0 44 38" fill="currentColor" stroke="none"><path d="M25 1q2 13 13 15-11 3-13 16-2-13-13-16Q23 14 25 1ZM6 20q1 7 6 8-5 2-6 9-1-7-6-9 5-1 6-8Z"/></symbol>
+    <symbol id="android" viewBox="0 0 24 24">
+      <path d="m4.5 4 3 5m12-5-3 5" stroke-width="1.6"/>
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M.6 18.5a11.4 11.4 0 0 1 22.8 0ZM6 14a1.2 1.2 0 1 0 2.4 0A1.2 1.2 0 1 0 6 14Zm9.6 0a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0Z"/>
+    </symbol>
+    <symbol id="group" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m0-15a3.5 3.5 0 0 1 0 6.5m2 3a5 5 0 0 1 4 5V20"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M4 3q0-1.5 1.5-.8L21 11q1.6 1 0 2L5.5 21.8Q4 22.5 4 21Zm1 0 12 12M5 21 17 9" stroke-width="1.7"/></symbol>
+    <symbol id="listen" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#start"><img src="szkatulka.svg" width="51" height="51" alt="">Szkatułka Bajek</a>
+    <nav aria-label="Nawigacja główna">
+      <a href="#o-aplikacji">O aplikacji</a>
+      <a href="#jak-dolaczyc">Jak dołączyć?</a>
+      <a href="#pytania">FAQ</a>
+      <a class="outline" href="#instrukcja" data-open>Dołącz do testów <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="tytul">
+      <div class="intro">
+        <p class="badge"><svg aria-hidden="true"><use href="#android"/></svg> Testy zamknięte <span>•</span> Android</p>
+        <h1 id="tytul">Zostań testerem<br><strong>Szkatułki Bajek<svg viewBox="0 0 400 20" aria-hidden="true" preserveAspectRatio="none"><path d="M3 16Q134-9 391 9Q414 14 374 14Q159 5 12 20Q-5 21 3 16" fill="currentColor" stroke="none"/></svg></strong></h1>
+        <p class="lead">Wypróbuj z&nbsp;dzieckiem bajki do słuchania na Androidzie. Pobierz je raz i&nbsp;słuchajcie razem bez internetu i&nbsp;bez reklam.</p>
+        <form hidden novalidate>
+          <div class="signup">
+            <label>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6a2 2 0 0 0 2 0l8-6"/></svg>
+              <input aria-label="Adres Gmail używany w Google Play (opcjonalnie)" aria-describedby="prywatnosc blad" type="email" placeholder="Twój adres Gmail" maxlength="254" autocomplete="email" spellcheck="false">
+            </label>
+            <button class="primary" type="submit">Dołącz do testów <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <p id="blad" role="alert"></p>
+          <p class="privacy" id="prywatnosc"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></svg>Adres jest opcjonalny i zostaje w przeglądarce.</p>
+        </form>
+        <noscript><a class="primary" href="#instrukcja">Dołącz do testów →</a></noscript>
+      </div>
+      <div class="banner">
+        <svg aria-hidden="true"><use href="#stars"/></svg>
+        <img src="podglad.webp" width="1794" height="876" fetchpriority="high" alt="Szkatułka Bajek – rozświetlony zamek w otwartej szkatułce na tle nocnego nieba">
+        <svg aria-hidden="true"><use href="#stars"/></svg>
+      </div>
+    </section>
+    <section id="jak-dolaczyc" class="steps">
+      <svg class="wave" viewBox="0 0 1440 60" aria-hidden="true" preserveAspectRatio="none"><path fill="currentColor" stroke="none" d="M0 26Q190-5 430 25T923 23T1440 26V60H0Z"/></svg>
+      <div class="wrap">
+        <h2><svg aria-hidden="true"><use href="#stars"/></svg>Jak dołączyć do testów?<svg aria-hidden="true"><use href="#stars"/></svg></h2>
+        <ol>
+          <li>
+            <div class="icon"><svg aria-hidden="true"><use href="#group"/></svg></div>
+            <h3>Dołącz do grupy</h3>
+            <p>W Grupach Google wybierz konto, którego używasz w&nbsp;Sklepie Play na telefonie.</p>
+          </li>
+          <li>
+            <div class="icon"><svg aria-hidden="true"><use href="#play"/></svg></div>
+            <h3>Zostań testerem</h3>
+            <p>Potwierdź udział w Google Play na Androidzie lub w&nbsp;przeglądarce.</p>
+          </li>
+          <li>
+            <div class="icon"><svg aria-hidden="true"><use href="#listen"/></svg></div>
+            <h3>Zainstaluj i słuchaj</h3>
+            <p>Pobierz Szkatułkę Bajek z&nbsp;Google Play. Przez 14 dni słuchajcie razem bajek i&nbsp;dajcie znać, jak było.</p>
+          </li>
+        </ol>
+        <a class="primary" href="#instrukcja" data-open>Pokaż linki do testów <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <section class="wrap about" id="o-aplikacji">
+      <h2>Co kryje Szkatułka Bajek?</h2>
+      <p>Wybierz ekran, żeby zobaczyć go w powiększeniu.</p>
+      <div class="gallery">
+        <figure>
+          <a href="ekran.webp"><img src="ekran.webp" width="435" height="773" loading="lazy" alt="Ekran główny z wyszukiwarką, szkatułką i sześcioma buźkami nastrojów"></a>
+          <figcaption><h3>Wybór nastroju</h3>Dziecko wybiera buźkę, a aplikacja losuje bajkę pasującą do jego nastroju.</figcaption>
+        </figure>
+        <figure>
+          <a href="biblioteka.webp"><img src="biblioteka.webp" width="1080" height="2096" loading="lazy" alt="Biblioteka z okładkami trzech bajek dostępnych offline"></a>
+          <figcaption><h3>Biblioteka</h3>Pobierz bajki w domu. W podróży możecie ich słuchać bez internetu.</figcaption>
+        </figure>
+        <figure>
+          <a href="odtwarzacz.webp"><img src="odtwarzacz.webp" width="1080" height="2096" loading="lazy" alt="Odtwarzacz z okładką „Bajek Pana Słonia”, kluczem snu i przyciskiem przyciemniania"></a>
+          <figcaption><h3>Klucz snu</h3>Ustaw czas na 15, 30 lub 45 minut. Pod koniec bajka łagodnie ucichnie.</figcaption>
+        </figure>
+        <figure>
+          <a href="rodzic.webp"><img src="rodzic.webp" width="1080" height="2340" loading="lazy" alt="Panel rodzica z katalogiem 55 bajek i opcjami pobierania"></a>
+          <figcaption><h3>Panel rodzica</h3>Wybierz bajki dostępne dla dziecka i zdecyduj, które pobrać na telefon.</figcaption>
+        </figure>
+      </div>
+      <a class="story" href="/blog/szkatulka-bajek/">Przeczytaj, jak powstała aplikacja <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+    <section class="wrap faq" id="pytania">
+      <h2>Najczęstsze pytania</h2>
+      <details>
+        <summary>Czy muszę podać adres Gmail?</summary>
+        <p>Nie. Możesz zostawić pole puste. Jeśli wpiszesz adres, przeglądarka sprawdzi jego format i przypomni Ci w instrukcji, którego konta użyć. Nie wysyłamy zaproszenia e-mailem. Udział potwierdzasz w Google Play.</p>
+      </details>
+      <details>
+        <summary>Co zrobić, jeśli aplikacja jest niedostępna?</summary>
+        <p>Sprawdź, czy jesteś już w grupie testerów i czy w grupie, przeglądarce oraz Sklepie Play masz wybrane to samo konto Google. Jeśli dołączenie wymaga akceptacji, poczekaj na nią. Po kilku minutach otwórz ponownie <a href="https://play.google.com/apps/testing/pl.szkatulka.bajek">stronę testu</a> w przeglądarce.</p>
+      </details>
+      <details>
+        <summary>Czy mogę dołączyć na komputerze lub iPhonie?</summary>
+        <p>Możesz potwierdzić udział w przeglądarce na dowolnym urządzeniu. Do zainstalowania i przetestowania aplikacji potrzebujesz urządzenia z Androidem i Google Play.</p>
+      </details>
+      <details>
+        <summary>Jak przekazać uwagi?</summary>
+        <p>Otwórz stronę Szkatułki Bajek w Sklepie Play i dodaj prywatną opinię dla dewelopera. Jeśli coś się nie udało, opisz, co się stało, i podaj model telefonu oraz wersję Androida.</p>
+      </details>
+      <details>
+        <summary>Jak zrezygnować z testów?</summary>
+        <p>Na <a href="https://play.google.com/apps/testing/pl.szkatulka.bajek">stronie testu w Google Play</a> wybierz opcję rezygnacji. Możesz też odinstalować aplikację i opuścić <a href="https://groups.google.com/g/testerzy---szkatuka-bajek">grupę testerów</a>.</p>
+      </details>
+    </section>
+    <dialog open id="instrukcja" aria-labelledby="zaproszenie">
+      <div class="invitation">
+        <button type="button" class="close" aria-label="Zamknij instrukcję" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        <img src="szkatulka.svg" alt="" width="58" height="58">
+        <h2 id="zaproszenie">Dołącz do testów</h2>
+        <p>W grupie i w Google Play użyj tego samego konta Google<span id="konto"></span>.</p>
+        <h3>1. Dołącz do grupy testerów</h3>
+        <p>Wybierz „Dołącz do grupy”, potwierdź i wróć tutaj.</p>
+        <a class="primary" href="https://groups.google.com/g/testerzy---szkatuka-bajek" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#group"/></svg>Dołącz do grupy <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <h3>2. Potwierdź udział w Google Play</h3>
+        <p>Zeskanuj kod QR telefonem lub wybierz poniżej, jak chcesz dołączyć.</p>
+        <div class="options">
+          <img src="android.svg" width="135" height="135" alt="Kod QR do strony Szkatułki Bajek w Google Play na Androidzie">
+          <a class="outline" href="https://play.google.com/store/apps/details?id=pl.szkatulka.bajek" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#android"/></svg>Na Androidzie</a>
+          <a class="outline" href="https://play.google.com/apps/testing/pl.szkatulka.bajek" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>W przeglądarce</a>
+        </div>
+        <h3>3. Zainstaluj Szkatułkę Bajek</h3>
+        <p>Pobierz aplikację z <a href="https://play.google.com/store/apps/details?id=pl.szkatulka.bajek" target="_blank" rel="noopener noreferrer">Google Play</a> na telefonie i wypróbuj ją przez 14 dni. Dziękujemy!</p>
+        <p class="tip">Nie widzisz aplikacji? Sprawdź konto Google, odczekaj kilka minut i spróbuj ponownie w przeglądarce.</p>
+      </div>
+    </dialog>
+  </main>
+  <dialog id="powiekszenie" aria-label="Podgląd ekranu aplikacji">
+    <button type="button" class="close" aria-label="Zamknij podgląd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <img src="ekran.webp" loading="lazy" alt="">
+  </dialog>
+  <footer class="wrap"><a class="brand" href="#start"><img src="szkatulka.svg" width="38" height="38" alt="">Szkatułka Bajek</a><a href="/">Michał Mleczko</a></footer>
+</body>
+</html>

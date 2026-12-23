@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+  <rect width="56" height="56" rx="15" fill="#2c205a"/>
+  <!-- Android drawable/ic_brand.xml -->
+  <g transform="translate(4 5)">
+    <path fill="#FFEAB8" d="M29,2A12,12 0,1 0,35 22A10,10 0,1 1,29 2Z"/>
+    <path fill="#7B4A2E" stroke="#E3B25A" stroke-width="1.5" d="M6,28Q24,20 42,28L42,43L6,43Z M6,27L6,23Q24,16 42,23L42,27Z"/>
+    <path fill="#F6D683" d="M6,29L42,29L42,32L6,32Z M12,30L15,30L15,43L12,43Z M33,30L36,30L36,43L33,43Z M21,33L27,33L27,39L21,39Z"/>
+  </g>
+</svg>
