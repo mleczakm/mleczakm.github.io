@@ -20,11 +20,11 @@ h2 { font-size: clamp(32px,3.35vw,46px) }
 h3 { font-size: 25px }
 p { color: var(--text) }
 a { color: var(--purple); font-weight: 800; text-underline-offset: .17em }
-button, input { font: inherit; color: inherit; border: 0; background: none; padding: 0 }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0 }
 button, summary { cursor: pointer }
 :focus-visible { outline: 3px solid #aa5705; outline-offset: 4px }
 .wrap { width: min(86%,1190px); margin-inline: auto }
-header, footer, nav, .brand, .outline, .primary, .badge, .signup, label, .privacy, .story { display: flex; align-items: center }
+header, footer, nav, .brand, .outline, .primary, .badge, .story { display: flex; align-items: center }
 header, footer { justify-content: space-between }
 header { position: relative; z-index: 1; padding-block: 27px }
 nav { gap: clamp(26px,3vw,48px); font-size: 16px }
@@ -45,7 +45,7 @@ nav a:hover, footer a:hover { color: var(--purple) }
 .primary:hover { background: #6225a7 }
 .primary svg, .outline svg { stroke-width: 2.4 }
 main { overflow: clip }
-.hero { position: relative; display: flex; align-items: center; padding: 35px 0 98px; min-height: clamp(560px,44vw,660px) }
+.hero { position: relative; display: flex; align-items: center; padding: 35px 0 98px; min-height: clamp(510px,40vw,590px) }
 .intro { position: relative; z-index: 1; width: 48% }
 .banner { position: relative; width: 52%; margin-right: -3%; margin-left: auto }
 .banner img {
@@ -65,20 +65,7 @@ h1 { font-size: clamp(46px,5.32vw,74px); line-height: .99; letter-spacing: -.035
 h1 strong { display: inline-block; position: relative; font-weight: inherit; color: var(--purple) }
 h1 svg { position: absolute; left: 4%; width: 95%; height: .23em; bottom: -.16em; color: #ffbc37 }
 .lead { font-size: clamp(18px,1.42vw,21px); line-height: 1.52; max-width: 25em; font-weight: 600 }
-form, noscript .primary { margin-top: 29px }
-.signup {
-  width: 100%; max-width: 528px; background: white; padding: 6px;
-  border: 1px solid #e8deee; box-shadow: 0 9px 30px #54257510; border-radius: 45px;
-}
-label { flex: 1; min-width: 0; padding: 0 12px 0 17px; gap: 12px; color: #877997 }
-label svg { stroke-width: 1.7 }
-input { font-size: 16px; width: 100%; min-width: 0; color: var(--ink); height: 48px; font-weight: 650 }
-input:focus-visible { outline: 0 }
-.signup:has(input:focus-visible) { outline: 3px solid #9857d6; outline-offset: 2px }
-input::placeholder { opacity: 1; color: #776d86 }
-.privacy { color: #71647e; font-weight: 650; gap: 7px; margin: 13px 0 0 9px; font-size: 13px }
-.privacy svg { width: 16px; height: 16px }
-#blad:not(:empty) { font-size: 15px; margin: 10px 0 0 10px; color: #a02236; font-weight: 700 }
+.intro .primary { margin-top: 28px; padding-inline: 32px; font-size: 18px }
 .steps { background: var(--lilac); padding: 36px 0 64px; position: relative; text-align: center; scroll-margin-top: 48px }
 .wave { width: 100%; height: 60px; color: var(--lilac); position: absolute; bottom: calc(100% - 1px); left: 0 }
 .steps h2 { display: flex; gap: 18px; align-items: center; justify-content: center }
@@ -154,7 +141,6 @@ dialog::backdrop { background: #27173c99; backdrop-filter: blur(5px) }
 dialog h2 { font-size: 34px }
 dialog h3 { font-size: 22px; margin: 22px 0 6px }
 dialog p { margin-top: 6px; line-height: 1.4; overflow-wrap: anywhere }
-#konto { color: var(--purple); font-weight: 800 }
 .options {
   display: grid; grid-template-columns: 135px minmax(0, 235px);
   align-items: center; justify-content: center; gap: 10px 18px; margin-top: 14px;
@@ -175,7 +161,6 @@ dialog .outline { padding: 0 12px; flex: 1; gap: 8px }
   .wrap { width: 90% }
   .intro { width: 50% }
   .banner { width: 49%; margin-right: -2% }
-  .signup .primary { padding: 0 17px; gap: 8px }
   .lead { max-width: 23em }
   .hero { min-height: 510px }
 }
@@ -186,12 +171,7 @@ dialog .outline { padding: 0 12px; flex: 1; gap: 8px }
   nav { gap: 18px; font-size: 15px }
   nav .outline { display: none }
   .hero { min-height: 0; padding-block: 25px 78px }
-  .signup { max-width: 360px; display: grid; border-radius: 27px; padding: 5px }
-  .signup .primary { min-height: 48px }
-  .privacy { align-items: start; max-width: 315px }
-  .privacy svg { margin-top: 2px }
   .lead { font-size: 17px }
-  form { margin-top: 19px }
   .steps li:not(:last-child)::after { width: calc(100% - 98px); left: calc(50% + 65px) }
   .steps p { font-size: 16px }
   .gallery { grid-template-columns: repeat(2, 1fr); row-gap: 42px }
@@ -209,12 +189,8 @@ dialog .outline { padding: 0 12px; flex: 1; gap: 8px }
   h1 { font-size: clamp(35px,10.45vw,58px); margin: 19px 0 }
   .badge { font-size: 11px; padding: 5px 13px; gap: 7px }
   .lead { margin: auto; text-wrap: pretty; max-width: 25em }
+  .intro .primary { margin-top: 22px; width: min(100%, 340px) }
   .banner { width: min(100%,560px); margin: 42px auto 34px }
-  .signup { margin: auto; max-width: 455px; display: flex; border-radius: 40px }
-  .signup .primary { padding: 0 15px; font-size: 14px }
-  label { padding: 0 8px; gap: 8px }
-  input { font-size: 16px }
-  .privacy { text-align: left; width: fit-content; margin: 12px auto 0; font-size: 12px; max-width: 100%; justify-content: center }
   .steps { padding: 20px 0 44px }
   .steps h2 { gap: 6px; font-size: clamp(25px,6.6vw,34px) }
   .steps ol { grid-template-columns: 1fr; max-width: 410px; text-align: left }
@@ -238,10 +214,6 @@ dialog .outline { padding: 0 12px; flex: 1; gap: 8px }
   dialog .outline { font-size: 15px; padding: 0 9px }
 }
 @media (max-width: 460px) {
-  .signup { display: grid; border-radius: 26px }
-  .signup .primary { font-size: 16px }
-  label { padding-inline: 15px }
-  .privacy { max-width: 295px }
   nav .outline { display: none }
   nav a:nth-child(2) { display: inline; font-size: 14px; color: var(--purple) }
 }

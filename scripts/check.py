@@ -43,6 +43,9 @@ for file, page in pages.items():
         if u.fragment and target.suffix=='.html':
             assert unquote(u.fragment) in Page(target).ids, f'{file}: missing fragment {ref}'
     print(f'OK links and unique IDs: {file}')
+assert not any(tag in ('form', 'input') for tag, _ in pages[tester_page].tags), 'Tester signup should not collect contact details'
+assert any(tag == 'a' and attrs.get('href') == '#instrukcja' and 'data-open' in attrs
+           for tag, attrs in pages[tester_page].tags), 'Missing tester instructions link'
 for link in (
     'https://groups.google.com/g/testerzy---szkatuka-bajek',
     'https://play.google.com/apps/testing/pl.szkatulka.bajek',
