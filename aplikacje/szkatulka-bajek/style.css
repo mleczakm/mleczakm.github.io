@@ -24,7 +24,7 @@ button, input { font: inherit; color: inherit; border: 0; background: none; padd
 button, summary { cursor: pointer }
 :focus-visible { outline: 3px solid #aa5705; outline-offset: 4px }
 .wrap { width: min(86%,1190px); margin-inline: auto }
-header, footer, nav, .brand, .outline, .primary, .badge, .signup, label, .privacy, .about a, .options { display: flex; align-items: center }
+header, footer, nav, .brand, .outline, .primary, .badge, .signup, label, .privacy, .story, .options { display: flex; align-items: center }
 header, footer { justify-content: space-between }
 header { position: relative; z-index: 1; padding-block: 27px }
 nav { gap: clamp(26px,3vw,48px); font-size: 16px }
@@ -47,13 +47,14 @@ nav a:hover, footer a:hover { color: var(--purple) }
 main { overflow: clip }
 .hero { position: relative; display: flex; align-items: center; padding: 35px 0 98px; min-height: clamp(560px,44vw,660px) }
 .intro { position: relative; z-index: 1; width: 48% }
-.art {
-  position: absolute; top: 45%; transform: translateY(-50%); left: 44.5%; width: 66%; height: auto;
-  pointer-events: none; mix-blend-mode: multiply;
-  mask-image: linear-gradient(to right,transparent,#000 13%,#000 89%,transparent),
-              linear-gradient(transparent, #000 7%,#000 88%,transparent 100%);
-  mask-composite: intersect;
+.banner { position: relative; width: 52%; margin-right: -3%; margin-left: auto }
+.banner img {
+  display: block; width: 100%; height: auto; border-radius: 6% / 12%;
+  box-shadow: 0 16px 38px #271b5738, 0 3px 8px #311b5612;
 }
+.banner svg { position: absolute; width: 9%; height: auto; aspect-ratio: 1; color: #efab28 }
+.banner svg:first-child { top: -15%; right: -3%; transform: scaleX(-1) }
+.banner svg:last-child { bottom: -14%; left: -3% }
 .badge {
   display: inline-flex; gap: 9px; background: #eee5fd; color: #6a32ac;
   padding: 6px 15px; border-radius: 20px; font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .075em;
@@ -106,12 +107,21 @@ li:nth-child(3) .icon::before { background: #217f78 }
 }
 .steps li:nth-child(2)::after { transform: scaleY(-1) }
 .steps p { margin: 10px auto 0; max-width: 305px }
-.about { display: flex; gap: 10%; align-items: center; justify-content: center; padding: 88px 0 }
-.about img { width: min(26%,214px); height: auto; border-radius: 32px; box-shadow: 0 0 0 7px #fff,0 20px 50px #43167a40; transform: rotate(-5deg) }
-.about div { max-width: 560px }
-.about p { margin-top: 12px }
-.about h3, .about a { margin-top: 25px }
-.about a { gap: 8px }
+.about { padding: 82px 0 58px; text-align: center }
+.about p { margin: 14px 0 36px }
+.gallery { display: grid; grid-template-columns: repeat(4,1fr); gap: 28px }
+figure { margin: 0; min-width: 0 }
+.gallery a { display: block; width: fit-content; margin: auto; cursor: zoom-in; border-radius: 10% / 5% }
+.gallery img {
+  display: block; width: auto; height: min(33vw, 440px); border-radius: inherit;
+  box-shadow: 0 0 0 4px #fff,0 13px 32px #35146729;
+}
+figcaption { color: var(--text); font-size: 16px; max-width: 260px; margin: auto }
+figcaption h3 { margin: 28px 0 10px; color: var(--ink) }
+.story { justify-content: center; gap: 8px; margin: 40px auto 0; width: fit-content }
+#powiekszenie { width: fit-content; max-width: 96vw; background: transparent; border-radius: 20px }
+#powiekszenie img { display: block; max-width: 96vw; max-height: 92vh; max-height: 92dvh; cursor: zoom-out }
+#powiekszenie button { background: var(--paper); width: 36px; height: 36px; top: 6px; right: 6px }
 .faq { max-width: 840px; padding: 35px 0 84px }
 .faq h2 { text-align: center; margin-bottom: 30px }
 details { border-bottom: 1px solid #e8deee; padding: 19px 0 }
@@ -149,7 +159,7 @@ dialog .outline { padding: 0 12px; flex: 1; gap: 8px }
 @media (max-width: 1120px) {
   .wrap { width: 90% }
   .intro { width: 50% }
-  .art { width: 63%; left: 46% }
+  .banner { width: 49%; margin-right: -2% }
   .signup .primary { padding: 0 17px; gap: 8px }
   .lead { max-width: 23em }
   .hero { min-height: 510px }
@@ -169,7 +179,8 @@ dialog .outline { padding: 0 12px; flex: 1; gap: 8px }
   form { margin-top: 19px }
   .steps li:not(:last-child)::after { width: calc(100% - 98px); left: calc(50% + 65px) }
   .steps p { font-size: 16px }
-  .about div { width: 58% }
+  .gallery { grid-template-columns: repeat(2, 1fr); row-gap: 42px }
+  .gallery img { height: min(68vw, 440px) }
 }
 @media (max-width: 740px) {
   .wrap { width: 89% }
@@ -183,7 +194,7 @@ dialog .outline { padding: 0 12px; flex: 1; gap: 8px }
   h1 { font-size: clamp(35px,10.45vw,58px); margin: 19px 0 }
   .badge { font-size: 11px; padding: 5px 13px; gap: 7px }
   .lead { margin: auto; text-wrap: pretty; max-width: 25em }
-  .art { position: static; transform: none; width: min(116%,560px); margin: 18px 0 -3px }
+  .banner { width: min(100%,560px); margin: 42px auto 34px }
   .signup { margin: auto; max-width: 455px; display: flex; border-radius: 40px }
   .signup .primary { padding: 0 15px; font-size: 14px }
   label { padding: 0 8px; gap: 8px }
@@ -199,9 +210,10 @@ dialog .outline { padding: 0 12px; flex: 1; gap: 8px }
   .icon::before { width: 23px; height: 23px; line-height: 23px; font-size: 14px }
   .steps p { margin: 5px 0 0 }
   h3 { font-size: 23px }
-  .about { flex-direction: column-reverse; gap: 40px; padding: 55px 0 }
-  .about div { width: 100% }
-  .about img { width: 176px }
+  .about { padding: 55px 0 }
+  .gallery { column-gap: 16px }
+  figcaption { font-size: 15px }
+  figcaption h3 { font-size: 21px; margin: 20px 0 8px }
   .faq { padding: 20px 0 55px }
   summary { font-size: 17px }
   footer, footer .brand { font-size: 15px }
