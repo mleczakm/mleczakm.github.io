@@ -119,9 +119,17 @@ figure { margin: 0; min-width: 0 }
 figcaption { color: var(--text); font-size: 16px; max-width: 260px; margin: auto }
 figcaption h3 { margin: 28px 0 10px; color: var(--ink) }
 .story { justify-content: center; gap: 8px; margin: 40px auto 0; width: fit-content }
-#powiekszenie { width: fit-content; max-width: 96vw; background: transparent; border-radius: 20px }
-#powiekszenie img { display: block; max-width: 96vw; max-height: 92vh; max-height: 92dvh; cursor: zoom-out }
-#powiekszenie button { background: var(--paper); width: 36px; height: 36px; top: 6px; right: 6px }
+#powiekszenie {
+  width: fit-content; max-width: 96vw; max-height: 98vh; max-height: 98dvh;
+  background: transparent; border-radius: 0; box-shadow: none;
+}
+#powiekszenie img {
+  display: block; max-width: 96vw; max-height: calc(98vh - 60px); max-height: calc(98dvh - 60px);
+  border-radius: 16px; cursor: zoom-out;
+}
+#powiekszenie button {
+  position: static; margin: 7px 7px 9px auto; width: 44px; height: 44px; background: var(--paper);
+}
 .faq { max-width: 840px; padding: 35px 0 84px }
 .faq h2 { text-align: center; margin-bottom: 30px }
 details { border-bottom: 1px solid #e8deee; padding: 19px 0 }
