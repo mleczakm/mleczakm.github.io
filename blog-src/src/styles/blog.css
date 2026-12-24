@@ -44,6 +44,7 @@
 .prose li+li{margin-top:.35em}
 .prose blockquote{margin-inline:0;padding:14px 22px;border-left:4px solid var(--amber);background:#fffbeb;border-radius:0 10px 10px 0}
 .prose blockquote p{color:#44403c}
+.prose blockquote.success{border-left-color:#059669;background:#ecfdf5}
 .prose :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:#eef2f6;border:1px solid #e2e8f0;border-radius:5px;padding:.1em .35em;overflow-wrap:anywhere}
 .prose pre{font-size:14px;line-height:1.6;padding:18px 20px;border-radius:12px;overflow-x:auto;tab-size:4}
 .prose pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}

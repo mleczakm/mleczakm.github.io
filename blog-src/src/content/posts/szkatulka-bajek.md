@@ -1,15 +1,22 @@
 ---
 title: 'Szkatułka Bajek: słuchowiska dla dzieci offline, bez reklam i bez YouTube'
-description: 'Aplikacja na Androida, którą zrobiłem dla swoich dzieci: losowanie bajki ze szkatułki, wybór po nastroju, klucz snu i panel rodzica. Do tego katalog jako kontrakt, wyszukiwanie głosowe i semantyczne działające na telefonie oraz zbiórka na publikację w Google Play.'
+description: 'Aplikacja na Androida, którą zrobiłem dla swoich dzieci: losowanie bajki ze szkatułki, wybór po nastroju, klucz snu i panel rodzica. Do tego katalog jako kontrakt, wyszukiwanie głosowe i semantyczne działające na telefonie oraz zamknięte testy w Google Play.'
 pubDate: 2026-11-29
+updatedDate: 2026-12-24
 tags: ['Android', 'Kotlin', 'ONNX', 'Vosk', 'Offline-first', 'Zbiórka']
 ---
 
-> **Zbiórka:** Szkatułka Bajek działa, a moje dzieci słuchają jej co wieczór. Żeby mogli ją zainstalować inni rodzice, potrzebuję konta deweloperskiego Google Play (jednorazowa opłata 25 USD, ok. 100 zł). **[Wesprzyj zbiórkę na BezReszty](https://bezreszty.org.pl/zbiorka/szkatulka-bajek-w-google-play)**: wpłata idzie przelewem BLIK prosto na moje konto, bez prowizji.
+<blockquote class="success">
+
+**Udało się! Zbiórka zakończyła się sukcesem.** Zebraliśmy 105 zł z planowanych 100 zł na konto deweloperskie Google Play. Dziękuję każdej osobie, która pomogła. [Podsumowanie zbiórki](https://bezreszty.org.pl/zbiorka/szkatulka-bajek-w-google-play)
+
+</blockquote>
+
+> **Trwają zamknięte testy w Google Play.** Aplikacja nie jest jeszcze dostępna dla wszystkich, ale możesz wypróbować ją z dzieckiem przed premierą. Potrzebujesz telefonu z Androidem i konta Google. **[Zostań testerem Szkatułki Bajek](/aplikacje/szkatulka-bajek/)**
 
 Wieczorem moje dzieci słuchają bajek. Płyty się gubią i rysują, a YouTube ma swoje: reklamy, polecane filmy obok i autoodtwarzanie, które po bajce potrafi podsunąć coś zupełnie innego. Do tego ekran, który świeci w ciemnym pokoju. Chciałem, żeby zostały głosy, muzyka i miejsce na wyobraźnię.
 
-[Szkatułka Bajek](https://bezreszty.org.pl/zbiorka/szkatulka-bajek-w-google-play) to aplikacja na Androida, która to zastępuje. Rodzic raz pobiera bajki na telefon, a potem dziecko samo wybiera, czego chce słuchać: **bez reklam, bez polecanych filmów i bez internetu**. W bezpłatnej bibliotece jest dziś 55 sprawdzonych, klasycznych polskich słuchowisk.
+[Szkatułka Bajek](/aplikacje/szkatulka-bajek/) to aplikacja na Androida, która to zastępuje. Rodzic raz pobiera bajki na telefon, a potem dziecko samo wybiera, czego chce słuchać: **bez reklam, bez polecanych filmów i bez internetu**. W bezpłatnej bibliotece jest dziś 55 sprawdzonych, klasycznych polskich słuchowisk.
 
 ## Dla dziecka: szkatułka zamiast listy
 
@@ -51,8 +58,8 @@ Rodzic instaluje model z pliku ZIP wybranego w systemowym oknie wyboru plików, 
 
 ## Co dalej
 
-Aplikacja ma dziś wersję 0.7.1 i działa u nas w domu. Następny krok to publikacja w Google Play, żeby inni rodzice mogli ją zainstalować bez kombinowania z plikami APK. Do tego potrzebne jest konto deweloperskie, a to jednorazowa opłata rejestracyjna.
+Zbiórka na [BezReszty](/blog/bezreszty-zbiorki-bez-prowizji/), mojej otwartej aplikacji do zbiórek bez prowizji, pokryła jednorazową opłatę za konto deweloperskie. Szkatułka Bajek jest teraz w zamkniętych testach w Google Play, więc można ją zainstalować bez kombinowania z plikami APK.
 
-**[Pomóż Szkatułce Bajek trafić do Google Play →](https://bezreszty.org.pl/zbiorka/szkatulka-bajek-w-google-play)**
+**[Dołącz do testów Szkatułki Bajek →](/aplikacje/szkatulka-bajek/)**
 
-Zbiórka działa na [BezReszty](/blog/bezreszty-zbiorki-bez-prowizji/), mojej otwartej aplikacji do zbiórek bez prowizji, więc każda złotówka trafia w całości na opłatę. Potem chcę stopniowo powiększać bibliotekę o kolejne sprawdzone słuchowiska.
+Najbardziej pomagają uwagi od rodziców: co nie działa, co jest niejasne i czego brakuje. Możesz je wysłać przez [formularz na stronie aplikacji](/aplikacje/szkatulka-bajek/#kontakt). Potem przyjdzie czas na publikację dla wszystkich i stopniowe powiększanie biblioteki.
