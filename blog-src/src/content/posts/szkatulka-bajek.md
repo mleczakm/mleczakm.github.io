@@ -35,26 +35,26 @@ Za kłódką na ekranie głównym (otwiera ją proste działanie matematyczne) j
 - **„Usuń i zablokuj”**: bajka znika z telefonu i z wyboru dziecka na stałe, także po aktualizacjach katalogu;
 - zachowanie po końcu bajki: cisza albo od jednej do trzech kolejnych w tym samym nastroju.
 
-Bez kont, logowania i analityki. Aplikacja nie zbiera niczego o dziecku, a internet jest potrzebny tylko do pobrania katalogu i plików, i tylko za zgodą rodzica.
+Bez kont, logowania i analityki. Aplikacja nie zbiera niczego o dziecku, a internet jest potrzebny tylko do pobrania katalogu, wybranych bajek i modeli wyszukiwania.
 
 ## Jak to jest zbudowane
 
 Projekt to trzy repozytoria, które spotykają się w jednym miejscu.
 
-**Kontrakt katalogu.** Osobne repozytorium zawiera wyłącznie definicje formatów (JSON Schema 2020-12 dla katalogu, bajki i nastrojów), specyfikacje układu plików i algorytmu doboru bajek do nastroju oraz dane testowe. Fixtures są lustrem CDN: wystarczy je zaserwować `python3 -m http.server`, a aplikacja widzi prawdziwy katalog. Są scenariusze aktualizacji (zmieniona bajka z nowym `rev`, wycofana jako *tombstone*, nowa) i przypadki, które walidator **musi** odrzucić: zły hash, brak informacji o prawach. Zmiany idą przez wersjonowanie semver, a zmiana łamiąca oznacza nową ścieżkę `/v2/`.
+**Kontrakt katalogu.** Osobne repozytorium zawiera wyłącznie definicje formatów (JSON Schema 2020-12 dla katalogu, bajki i nastrojów), specyfikacje układu plików i algorytmu doboru bajek do nastroju oraz dane testowe. Fixtures są lustrem CDN: wystarczy je zaserwować `python3 -m http.server`, a aplikacja widzi prawdziwy katalog. Są scenariusze aktualizacji (zmieniona bajka z nowym `rev`, wycofana jako *tombstone*, nowa). Zmiany idą przez wersjonowanie semver, a zmiana łamiąca oznacza nową ścieżkę `/v2/`.
 
-**Pipeline katalogu (Python).** Z nagrań i okładek buduje statyczny katalog: manifest, audio, okładki i wektory do wyszukiwania, gotowy do publikacji na Cloudflare R2 z możliwością cofnięcia wersji. Przy każdej bajce leży ręcznie przygotowany plik z metadanymi i plik z **dowodem wygaśnięcia praw** do nagrania. Aplikacja nie zawiera żadnych nagrań, tylko pobiera katalog.
+**Pipeline katalogu (Python).** Z nagrań i okładek buduje statyczny katalog: manifest, audio, okładki i wektory do wyszukiwania, gotowy do publikacji na Cloudflare R2 z możliwością cofnięcia wersji. Przy każdej bajce leży ręcznie przygotowany plik z metadanymi. Aplikacja nie zawiera żadnych nagrań, tylko pobiera katalog.
 
 **Aplikacja (Kotlin).** Klasyczne widoki XML i rysowanie na Canvas, bez Compose. Główna wersja działa od Androida 6, osobny moduł nawet od Androida 5 na procesorach ARMv7, czyli także na starszych telefonach, które często zostają w domu jako „telefon do bajek”. Katalog i usługa odtwarzania są oddzielone od interfejsu, a zależności i lockfile są przypięte.
 
 ## Wyszukiwanie głosowe i semantyczne na telefonie
 
-Dwie funkcje są domyślnie wyłączone i działają **w całości na urządzeniu**:
+Bajki można znaleźć nie tylko po tytule. Dwie funkcje działają **w całości na urządzeniu**, a wpisane i wypowiedziane zapytania nigdzie nie są wysyłane:
 
-- **szukanie głosem** na polskim modelu [Vosk](https://alphacephei.com/vosk/models) (ok. 50 MB). Mikrofon włącza się wyłącznie po jawnym dotknięciu i nagrywa najwyżej kilkanaście sekund do pamięci;
-- **szukanie po znaczeniu** przez wielojęzyczny model zdań (distiluse, kwantyzowany do int8) uruchamiany w ONNX Runtime. Wektory bajek liczy pipeline i dostarcza razem z katalogiem, telefon liczy tylko wektor zapytania.
+- **szukanie głosem** na polskim modelu [Vosk](https://alphacephei.com/vosk/models) (ok. 50 MB). Rodzic pobiera je z listy bajek, osobno albo razem ze wszystkimi bajkami, i zgadza się na użycie mikrofonu. Usunięcie z listy wyłącza tę funkcję. Mikrofon włącza się wyłącznie po jawnym dotknięciu i nagrywa najwyżej kilkanaście sekund do pamięci;
+- **szukanie po znaczeniu** przez wielojęzyczny model zdań (distiluse, kwantyzowany do int8) uruchamiany w ONNX Runtime (ok. 56 MB). Pobiera się samo na telefonach, które sobie z nim poradzą, domyślnie przez Wi-Fi. Wektory bajek liczy pipeline i dostarcza razem z katalogiem, telefon liczy tylko wektor zapytania.
 
-Rodzic instaluje model z pliku ZIP wybranego w systemowym oknie wyboru plików, a aplikacja niczego nie pobiera sama. Paczka modelu zawiera manifest z sumami SHA-256 i **złotymi przykładami**: tekstami z dokładnymi identyfikatorami tokenów i pełnymi wektorami. Instalacja uruchamia te przykłady na telefonie i wymaga zgodności wektorów z referencją (podobieństwo cosinusowe co najmniej 0,995). Bez tego drobna różnica w tokenizerze dawałaby wyniki, które *wyglądają* sensownie, ale są po cichu gorsze.
+Obie paczki pochodzą z tego samego serwera co bajki i mają w aplikacji zapisaną sumę SHA-256, więc podmieniony lub uszkodzony plik zostanie odrzucony. Paczka modelu znaczeń zawiera dodatkowo manifest z sumami SHA-256 i **złotymi przykładami**: tekstami z dokładnymi identyfikatorami tokenów i pełnymi wektorami. Instalacja uruchamia te przykłady na telefonie i wymaga zgodności wektorów z referencją (podobieństwo cosinusowe co najmniej 0,995). Bez tego drobna różnica w tokenizerze dawałaby wyniki, które *wyglądają* sensownie, ale są po cichu gorsze.
 
 ## Co dalej
 
