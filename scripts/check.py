@@ -54,6 +54,9 @@ for link in (
     'https://play.google.com/store/apps/details?id=pl.szkatulka.bajek',
 ):
     assert link in pages[tester_page].refs, f'Missing invitation link: {link}'
+tester_meta = {attrs.get('property') or attrs.get('name'): attrs.get('content') for tag, attrs in pages[tester_page].tags if tag == 'meta'}
+assert tester_meta['og:image'] == tester_meta['twitter:image'], 'Tester page: share images differ'
+assert (ROOT / tester_meta['og:image'].removeprefix('https://mleczakm.github.io/')).is_file(), 'Tester page: missing share image'
 subprocess.run(['node', '--check', str((ROOT / tester_page).with_name('testy.js'))], check=True)
 
 for lang, file in [('pl','index.html'),('en','en/index.html')]:
