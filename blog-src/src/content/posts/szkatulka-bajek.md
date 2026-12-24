@@ -45,7 +45,7 @@ Projekt to trzy repozytoria, które spotykają się w jednym miejscu.
 
 **Pipeline katalogu (Python).** Z nagrań i okładek buduje statyczny katalog: manifest, audio, okładki i wektory do wyszukiwania, gotowy do publikacji na Cloudflare R2 z możliwością cofnięcia wersji. Przy każdej bajce leży ręcznie przygotowany plik z metadanymi. Aplikacja nie zawiera żadnych nagrań, tylko pobiera katalog.
 
-**Aplikacja (Kotlin).** Klasyczne widoki XML i rysowanie na Canvas, bez Compose. Główna wersja działa od Androida 6, osobny moduł nawet od Androida 5 na procesorach ARMv7, czyli także na starszych telefonach, które często zostają w domu jako „telefon do bajek”. Katalog i usługa odtwarzania są oddzielone od interfejsu, a zależności i lockfile są przypięte.
+**Aplikacja (Kotlin).** Klasyczne widoki XML i rysowanie na Canvas, bez Compose. Główna wersja działa od Androida 7, osobny moduł nawet od Androida 5 na procesorach ARMv7, czyli także na starszych telefonach, które często zostają w domu jako „telefon do bajek”. Katalog i usługa odtwarzania są oddzielone od interfejsu, a zależności i lockfile są przypięte.
 
 ## Wyszukiwanie głosowe i semantyczne na telefonie
 
