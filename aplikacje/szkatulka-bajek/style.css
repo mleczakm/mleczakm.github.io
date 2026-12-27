@@ -27,7 +27,7 @@ button, summary { cursor: pointer }
 header, footer, nav, .brand, .outline, .primary, .badge, .story { display: flex; align-items: center }
 header, footer { justify-content: space-between }
 header { position: relative; z-index: 1; padding-block: 27px }
-nav { gap: clamp(26px,3vw,48px); font-size: 16px }
+nav { margin-left: auto; gap: clamp(26px,3vw,48px); font-size: 16px }
 nav a, footer a, .brand { color: var(--ink); text-decoration: none }
 nav a:hover, footer a:hover { color: var(--purple) }
 .brand { font-size: 29px; gap: 11px; white-space: nowrap }
@@ -61,11 +61,30 @@ main { overflow: clip }
 }
 .badge svg { width: 21px; height: 21px }
 .badge span { color: #9865d4 }
-h1 { font-size: clamp(46px,5.32vw,74px); line-height: .99; letter-spacing: -.035em; margin: 23px 0 26px }
+h1 { font-size: clamp(38px,3.9vw,55px); line-height: 1.05; letter-spacing: -.035em; margin: 23px 0 26px }
 h1 strong { display: inline-block; position: relative; font-weight: inherit; color: var(--purple) }
 h1 svg { position: absolute; left: 4%; width: 95%; height: .23em; bottom: -.16em; color: #ffbc37 }
 .lead { font-size: clamp(18px,1.42vw,21px); line-height: 1.52; max-width: 25em; font-weight: 600 }
 .intro .primary { margin-top: 28px; padding-inline: 32px; font-size: 18px }
+.terms { margin-top: 16px; font-size: 15px; max-width: 27em }
+.language { display: grid; place-items: center; min-width: 44px; min-height: 44px; margin-left: 14px; border-radius: 12px; text-decoration: none; font-size: 15px }
+.language:hover { background: #efe4ff }
+.problem { background: var(--lilac); position: relative; padding: 40px 0 76px }
+.problem .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px,6vw,84px); align-items: center }
+.problem ul, .parent ul { list-style: none; padding: 0; margin: 0 }
+.problem ul { margin-top: 22px }
+.problem li { padding: 14px 0 14px 34px; border-top: 1px solid #ddcff2; font-size: 18px; position: relative }
+.problem li:last-child { border-bottom: 1px solid #ddcff2 }
+.problem li::before { content: ''; position: absolute; left: 4px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: #ffb526 }
+.problem h2, .parent h2 { text-wrap: balance }
+.note { background: var(--paper); border-radius: 28px; padding: clamp(24px,3vw,38px); box-shadow: 0 13px 32px #35146718 }
+.note p { font-size: 19px; line-height: 1.55; color: var(--ink) }
+.note .author { margin-top: 14px; font-size: 16px; color: var(--text) }
+.note .story { margin: 12px 0 0; min-height: 44px }
+.parent { margin-top: 84px }
+.parent ul { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; margin-top: 34px; text-align: left }
+.parent li { background: var(--lilac); border-radius: 24px; padding: 24px 26px }
+.about .parent p { margin: 8px 0 0 }
 .steps { background: var(--lilac); padding: 36px 0 64px; position: relative; text-align: center; scroll-margin-top: 48px }
 .wave { width: 100%; height: 60px; color: var(--lilac); position: absolute; bottom: calc(100% - 1px); left: 0 }
 .steps h2 { display: flex; gap: 18px; align-items: center; justify-content: center }
@@ -80,7 +99,7 @@ h1 svg { position: absolute; left: 4%; width: 95%; height: .23em; bottom: -.16em
 .icon svg { width: 40px; height: 40px }
 .icon::before {
   content: counter(steps); border-radius: 50%; width: 29px; height: 29px;
-  font-weight: 900; font-size: 16px; line-height: 29px; position: absolute; top: -3px; left: -9px;
+  font-weight: 900; font-size: 16px; line-height: 29px; text-align: center; position: absolute; top: -3px; left: -9px;
   color: white; background: #7438b8; box-shadow: 0 0 0 4px var(--lilac);
 }
 li:nth-child(2) .icon { color: #cb650b; background: #ffe5b8 }
@@ -94,7 +113,7 @@ li:nth-child(3) .icon::before { background: #217f78 }
 }
 .steps li:nth-child(2)::after { transform: scaleY(-1) }
 .steps p { margin: 10px auto 0; max-width: 305px }
-.about { padding: 82px 0 58px; text-align: center }
+.about { padding: 72px 0 134px; text-align: center }
 .about p { margin: 14px 0 36px }
 .gallery { display: grid; grid-template-columns: repeat(4,1fr); gap: 28px }
 figure { margin: 0; min-width: 0 }
@@ -117,7 +136,7 @@ figcaption h3 { margin: 28px 0 10px; color: var(--ink) }
 #powiekszenie button {
   position: static; margin: 7px 7px 9px auto; width: 44px; height: 44px; background: var(--paper);
 }
-.faq { max-width: 840px; padding: 35px 0 84px }
+.faq { max-width: 840px; padding: 72px 0 84px }
 .faq h2 { text-align: center; margin-bottom: 30px }
 details { border-bottom: 1px solid #e8deee; padding: 19px 0 }
 summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; list-style: none; font-weight: 850; font-size: 19px }
@@ -202,6 +221,7 @@ dialog .outline { padding: 0 12px; flex: 1; gap: 8px }
   .lead { font-size: 17px }
   .steps li:not(:last-child)::after { width: calc(100% - 98px); left: calc(50% + 65px) }
   .steps p { font-size: 16px }
+  .problem .wrap, .parent ul { grid-template-columns: 1fr }
   .gallery { grid-template-columns: repeat(2, 1fr); row-gap: 42px }
   .gallery img { height: min(68vw, 440px) }
 }
@@ -214,7 +234,12 @@ dialog .outline { padding: 0 12px; flex: 1; gap: 8px }
   nav .outline svg { display: none }
   .hero { flex-direction: column; padding: 22px 0 45px; text-align: center }
   .intro { width: 100% }
-  h1 { font-size: clamp(35px,10.45vw,58px); margin: 19px 0 }
+  h1 { font-size: clamp(27px,8.3vw,54px); margin: 19px 0 }
+  .terms { margin-inline: auto }
+  .language { margin-left: 4px }
+  .problem { padding: 16px 0 52px; text-align: left }
+  .parent { margin-top: 60px }
+  .parent ul { gap: 14px }
   .badge { font-size: 11px; padding: 5px 13px; gap: 7px }
   .lead { margin: auto; text-wrap: pretty; max-width: 25em }
   .intro .primary { margin-top: 22px; width: min(100%, 340px) }
@@ -229,11 +254,11 @@ dialog .outline { padding: 0 12px; flex: 1; gap: 8px }
   .icon::before { width: 23px; height: 23px; line-height: 23px; font-size: 14px }
   .steps p { margin: 5px 0 0 }
   h3 { font-size: 23px }
-  .about { padding: 55px 0 }
+  .about { padding: 55px 0 95px }
   .gallery { column-gap: 16px }
   figcaption { font-size: 15px }
   figcaption h3 { font-size: 21px; margin: 20px 0 8px }
-  .faq { padding: 20px 0 55px }
+  .faq { padding: 48px 0 55px }
   summary { font-size: 17px }
   footer, footer .brand { font-size: 15px }
   footer .brand img { width: 30px; height: 30px }
@@ -243,12 +268,10 @@ dialog .outline { padding: 0 12px; flex: 1; gap: 8px }
 }
 @media (max-width: 460px) {
   nav .outline { display: none }
-  nav a:nth-child(2) { display: inline; font-size: 14px; color: var(--purple) }
 }
 @media (max-width: 365px) {
   .options { grid-template-columns: 1fr; justify-items: center }
   .options a { width: 100% }
   header .brand { font-size: 19px }
   .brand img { width: 34px; height: 34px }
-  nav a:nth-child(2) { font-size: 13px }
 }

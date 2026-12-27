@@ -6,6 +6,8 @@
 - [Polish portfolio](https://mleczakm.github.io/)
 - [English portfolio](https://mleczakm.github.io/en/)
 - [BLIK shops, bookings, rentals and fundraising](https://mleczakm.github.io/platnosci-blik/)
+- [Szkatułka Bajek, closed Android test (Polish)](https://mleczakm.github.io/aplikacje/szkatulka-bajek/) — audio stories for children: offline, screen off, no ads, accounts or analytics
+- [Szkatułka Bajek, closed Android test (English)](https://mleczakm.github.io/aplikacje/szkatulka-bajek/en/) — the app itself and its stories are in Polish
 - [BezReszty organizer verification](https://mleczakm.github.io/platnosci-blik/#weryfikacja)
 - [Blog (Polish)](https://mleczakm.github.io/blog/) — production engineering notes; RSS: https://mleczakm.github.io/blog/rss.xml
 - [Blog (English)](https://mleczakm.github.io/blog/en/) — translated articles; RSS: https://mleczakm.github.io/blog/en/rss.xml

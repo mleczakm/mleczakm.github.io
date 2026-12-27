@@ -29,7 +29,8 @@ for generated in ('index.html','en/index.html'):
 blog_pages=sorted(str(p.relative_to(ROOT)) for p in (ROOT/'blog').rglob('index.html'))
 assert 'blog/index.html' in blog_pages and len(blog_pages)>1, 'Blog not built. Run: cd blog-src && npm ci && npm run build'
 tester_page = 'aplikacje/szkatulka-bajek/index.html'
-pages={p: Page(ROOT/p) for p in ('index.html','en/index.html','platnosci-blik/index.html',tester_page,*blog_pages)}
+tester_pages = {'pl': tester_page, 'en': 'aplikacje/szkatulka-bajek/en/index.html'}
+pages={p: Page(ROOT/p) for p in ('index.html','en/index.html','platnosci-blik/index.html',*tester_pages.values(),*blog_pages)}
 for file, page in pages.items():
     assert not page.duplicate, (file, page.duplicate)
     for ref in page.refs:
@@ -43,20 +44,29 @@ for file, page in pages.items():
         if u.fragment and target.suffix=='.html':
             assert unquote(u.fragment) in Page(target).ids, f'{file}: missing fragment {ref}'
     print(f'OK links and unique IDs: {file}')
-tester_forms = [attrs for tag, attrs in pages[tester_page].tags if tag == 'form']
-assert [(f.get('id'), f.get('action'), f.get('method')) for f in tester_forms] == [
-    ('kontakt-formularz', 'https://formspree.io/f/xaejlvrw', 'POST')], 'Only the contact form may collect details; tester signup must not'
-assert any(tag == 'a' and attrs.get('href') == '#instrukcja' and 'data-open' in attrs
-           for tag, attrs in pages[tester_page].tags), 'Missing tester instructions link'
-for link in (
-    'https://groups.google.com/g/testerzy---szkatuka-bajek',
-    'https://play.google.com/apps/testing/pl.szkatulka.bajek',
-    'https://play.google.com/store/apps/details?id=pl.szkatulka.bajek',
-):
-    assert link in pages[tester_page].refs, f'Missing invitation link: {link}'
-tester_meta = {attrs.get('property') or attrs.get('name'): attrs.get('content') for tag, attrs in pages[tester_page].tags if tag == 'meta'}
-assert tester_meta['og:image'] == tester_meta['twitter:image'], 'Tester page: share images differ'
-assert (ROOT / tester_meta['og:image'].removeprefix('https://mleczakm.github.io/')).is_file(), 'Tester page: missing share image'
+def alternates(page): return {a['hreflang']: urlsplit(a['href']).path for t,a in page.tags if t=='link' and a.get('rel')=='alternate' and a.get('hreflang')}
+for lang, file in tester_pages.items():
+    tags = pages[file].tags
+    assert next(a['lang'] for t, a in tags if t == 'html') == lang, f'{file}: html lang should be {lang}'
+    assert [(a.get('id'), a.get('action'), a.get('method')) for t, a in tags if t == 'form'] == [
+        ('kontakt-formularz', 'https://formspree.io/f/xaejlvrw', 'POST')], f'{file}: only the contact form may collect details; tester signup must not'
+    assert any(t == 'a' and a.get('href') == '#instrukcja' and 'data-open' in a for t, a in tags), f'{file}: missing tester instructions link'
+    for link in (
+        'https://groups.google.com/g/testerzy---szkatuka-bajek',
+        'https://play.google.com/apps/testing/pl.szkatulka.bajek',
+        'https://play.google.com/store/apps/details?id=pl.szkatulka.bajek',
+    ):
+        assert link in pages[file].refs, f'{file}: missing invitation link: {link}'
+    address = '/' + file.removesuffix('index.html')
+    meta = {a.get('property') or a.get('name'): a.get('content') for t, a in tags if t == 'meta'}
+    canonical = next(a['href'] for t, a in tags if t == 'link' and a.get('rel') == 'canonical')
+    assert canonical == meta['og:url'] == 'https://mleczakm.github.io' + address, f'{file}: canonical {canonical}'
+    assert meta['og:image'] == meta['twitter:image'], f'{file}: share images differ'
+    assert (ROOT / meta['og:image'].removeprefix('https://mleczakm.github.io/')).is_file(), f'{file}: missing share image'
+    alt = alternates(pages[file])
+    assert set(alt) == {'pl', 'en', 'x-default'} and alt[lang] == address, f'{file}: hreflang {alt}'
+assert pages[tester_pages['pl']].ids == pages[tester_pages['en']].ids, 'Tester pages: section IDs differ between languages'
+assert alternates(pages[tester_pages['pl']]) == alternates(pages[tester_pages['en']]), 'Tester pages: hreflang links are not reciprocal'
 subprocess.run(['node', '--check', str((ROOT / tester_page).with_name('testy.js'))], check=True)
 
 for lang, file in [('pl','index.html'),('en','en/index.html')]:
@@ -72,7 +82,6 @@ for lang, file in [('pl','index.html'),('en','en/index.html')]:
     assert not any(t=='script' and a.get('src','').startswith('https:') for t,a in tags), 'Unexpected external runtime'
     for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',p.path.read_text(),re.S): json.loads(m)
 assert pages['index.html'].ids==pages['en/index.html'].ids, 'Language section IDs differ'
-def alternates(page): return {a['hreflang']: urlsplit(a['href']).path for t,a in page.tags if t=='link' and a.get('rel')=='alternate' and a.get('hreflang')}
 assert '/blog/' in pages['index.html'].refs and '/blog/en/' in pages['en/index.html'].refs, 'Portfolio does not link the blog'
 og_seen={}
 for file in blog_pages:
