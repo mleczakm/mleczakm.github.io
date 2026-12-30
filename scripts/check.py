@@ -62,6 +62,13 @@ for lang, file in soundferry.items():
         assert (ROOT / image.removeprefix('https://mleczakm.github.io/')).is_file(), image
     assert f'<loc>{url}</loc>' in (ROOT / 'sitemap.xml').read_text()
 assert pages[soundferry['pl']].ids == pages[soundferry['en']].ids, 'SoundFerry: section IDs differ'
+for script in ('demo.js', 'app/app.js', 'app/audio-worklet.js', 'app/sw.js'):
+    subprocess.run(['node', '--check', str(ROOT/'aplikacje/soundferry'/script)], check=True)
+web_app = ROOT/'aplikacje/soundferry/app'
+manifest = json.loads((web_app/'manifest.webmanifest').read_text())
+for icon in manifest['icons']: assert (web_app/icon['src']).is_file(), f"SoundFerry web app: missing {icon['src']}"
+for cached in re.findall(r"'([^']+\.(?:js|css|svg|png|woff2|webmanifest))'", re.search(r'const FILES = \[(.*?)\]', (web_app/'sw.js').read_text(), re.S)[1]):
+    assert (ROOT/cached.lstrip('/') if cached.startswith('/') else web_app/cached).is_file(), f'SoundFerry web app: missing cached file {cached}'
 
 for lang, file in tester_pages.items():
     tags = pages[file].tags

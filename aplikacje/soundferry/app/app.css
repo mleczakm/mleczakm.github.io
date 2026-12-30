@@ -1,0 +1,53 @@
+@font-face{font-family:Manrope;src:url('/assets/manrope-latin.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url('/assets/manrope-latin-ext.woff2') format('woff2');font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB}
+:root { color-scheme: dark; --sea:#011621; --card:#092532; --line:#24404c; --cream:#fff8eb; --muted:#b3c9d1; --amber:#ffb44d; --aqua:#68dbce }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; min-height: 100dvh; background: var(--sea); color: var(--cream); font: 500 16px/1.55 Manrope, sans-serif;
+  padding: max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left)) }
+header, main { max-width: 440px; margin-inline: auto }
+header { display: flex; justify-content: space-between; align-items: center }
+h1 { font-size: 22px; font-weight: 800; letter-spacing: -.05em; margin: 0 }
+h1 b { color: var(--amber); font-weight: inherit }
+h2 { font-size: 28px; line-height: 1.15; letter-spacing: -.04em; font-weight: 800; margin: 0; text-wrap: balance; overflow-wrap: anywhere }
+a { color: var(--aqua); text-underline-offset: .2em; padding: 12px 0 }
+p { color: var(--muted); margin: 6px 0 0 }
+.bad { color: #ff9d8a }
+:focus-visible, .chip:has(:focus-visible) { outline: 3px solid var(--aqua); outline-offset: 3px }
+#ferry { display: block; width: 100%; margin: 8px 0 12px; overflow: hidden }
+.wave { fill: none; stroke: var(--aqua); stroke-width: 7; stroke-linecap: round }
+.wave.far { opacity: .35; stroke-width: 5 }
+#player { text-align: center }
+#status { min-height: 1.6em }
+ol { padding-left: 22px; color: var(--muted) }
+li { margin-top: 10px; padding-left: 6px }
+li::marker { color: var(--amber); font-weight: 800 }
+input:not([type]), input[inputmode], #address { width: 100%; margin-top: 8px; padding: 13px 15px; font: inherit; color: var(--cream); background: var(--card); border: 1px solid var(--line); border-radius: 12px }
+button { font: inherit; font-weight: 800; cursor: pointer; border: 0; border-radius: 99px; min-height: 48px; padding: 12px 24px }
+#go { width: 100%; min-height: 62px; margin: 20px 0; font-size: 19px; background: var(--amber); color: var(--sea) }
+#go.on { background: #14404b; color: var(--cream) }
+.quiet { background: none; border: 1px solid #58737f; color: var(--cream) }
+.row, fieldset { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; border: 0; padding: 0; margin: 0 }
+legend, #volrow span { color: var(--muted); font-size: 14px }
+fieldset { margin-top: 18px }
+legend { float: left; width: 100%; margin-bottom: 8px }
+.chip { position: relative; display: flex; align-items: center; min-height: 46px; padding: 8px 18px; border-radius: 99px; background: var(--card); font-weight: 700; font-size: 15px; cursor: pointer }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0 }
+.chip:has(:checked) { background: #144045; color: var(--aqua) }
+.chip:has(:disabled) { opacity: .55 }
+#volrow { display: grid; margin-top: 18px }
+input[type=range] { accent-color: var(--amber); width: 100%; height: 40px; margin: 0 }
+details { text-align: left; margin-top: 22px; border-top: 1px solid var(--line) }
+summary { padding: 16px 0; font-weight: 700; cursor: pointer }
+details .quiet { margin-top: 16px }
+#others button { width: 100%; margin-top: 10px }
+#install { width: 100%; margin-top: 26px }
+#ios { margin-top: 26px; text-align: center }
+@media (prefers-reduced-motion: no-preference) {
+  .wave { animation: drift 5s linear infinite }
+  .wave.far { animation-duration: 8s; animation-direction: reverse }
+  #boat { animation: bob 5s ease-in-out infinite; transform-origin: 160px 125px }
+}
+@keyframes drift { to { transform: translateX(80px) } }
+@keyframes bob { 0%,100% { transform: translateY(1px) rotate(-1deg) } 50% { transform: translateY(-3px) rotate(1deg) } }
+@media (max-height: 700px) { #ferry { max-height: 130px } }

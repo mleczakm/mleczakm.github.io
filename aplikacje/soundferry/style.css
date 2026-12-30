@@ -75,7 +75,8 @@ section h2+p { margin-top: 18px }
   .route { display: none }
   .routes:has([value="0"]:checked) article:nth-of-type(1),
   .routes:has([value="1"]:checked) article:nth-of-type(2),
-  .routes:has([value="2"]:checked) article:nth-of-type(3) { display: grid }
+  .routes:has([value="2"]:checked) article:nth-of-type(3),
+  .routes:has([value="3"]:checked) article:nth-of-type(4) { display: grid }
 }
 .diagram { display: flex; justify-content: center; align-items: flex-start; gap: 12px }
 .diagram div { display: grid; justify-items: center; font-size: 14px; font-weight: 700; gap: 14px; width: 27%; text-align: center }
@@ -166,3 +167,126 @@ footer img { width: 32px; height: 32px }
   .route { margin-inline: -2% }
 }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior: smooth } }
+
+/* Hero: the ferry's mast sends out sound, and the water moves. */
+div.art img, div.art svg { display: block; width: 100%; height: auto }
+div.art svg { position: absolute; inset: 0 }
+.ping { fill: none; stroke: var(--amber); stroke-width: 6; stroke-linecap: round; opacity: 0 }
+.swell { fill: none; stroke: var(--aqua); stroke-width: 5; stroke-linecap: round; opacity: .28 }
+
+/* Demo of the apps, built by demo.js */
+.routes { position: relative }
+.route.played { grid-template-columns: 1fr; gap: 0; padding-bottom: 76px }
+.route.played>div:not(.stage) { display: contents }
+.route.played h3 { order: 0; text-align: center }
+.route.played .stage { order: 1 }
+.route.played ol { order: 2; display: grid; grid-template-columns: repeat(3,1fr); gap: 26px; margin-top: 30px }
+.route.played li { margin: 0; padding: 14px 0 0; border-top: 3px solid var(--line); transition: border-color .4s }
+.route.played li:before { position: static; display: block; margin-bottom: 4px }
+.route.played li.now { border-color: var(--amber) }
+.pause { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font: 700 14px Manrope,sans-serif; color: var(--muted); background: none; border: 1px solid #58737f; border-radius: 99px; padding: 10px 20px; min-height: 42px; cursor: pointer }
+.pause:hover { color: var(--cream); border-color: var(--cream) }
+.stage { position: relative; height: 380px; max-width: 940px; width: 100%; margin: 30px auto 0; overflow: hidden; color: var(--cream); line-height: 1.35 }
+.stage p, .stage h4, .stage small, .stage strong { margin: 0; color: inherit }
+.stage small, .stage strong { display: block }
+.sea { position: absolute; left: 0; bottom: 0; width: 100%; height: 60px }
+.sea path { fill: none; stroke: var(--aqua); stroke-width: 5; stroke-linecap: round }
+.sea .w2 { opacity: .3 }
+.lane { position: absolute; left: 47%; right: 22%; bottom: 30px; height: 62px }
+.lane span { position: absolute; left: 0; bottom: 0; width: 62px; opacity: 0 }
+.dev { position: absolute; bottom: 34px; background: #011621; border: .32em solid #35525e }
+.pc { left: 3%; width: 27em; height: 20.5em; font-size: 15px; border-radius: 1.1em 1.1em .3em .3em }
+.pc.second { left: auto; right: 3%; width: 21em }
+.pc u { position: absolute; left: -2.2em; right: -2.2em; bottom: -1.05em; height: .8em; background: #35525e; border-radius: .2em .2em 1em 1em }
+.ph { right: 6%; width: 13.6em; height: 23.5em; font-size: 14px; border-radius: 2em; border-width: .42em }
+.scr { position: relative; height: 100%; padding: 1.1em 1.2em; overflow: hidden }
+.ph .scr { padding: 1.4em .9em 1em; border-radius: 1.5em }
+.stage h4 { font-size: .86em; font-weight: 800; letter-spacing: -.02em }
+.stage strong { color: var(--amber); font-size: 1.3em; margin: .15em 0 .5em }
+.tgl { display: flex; align-items: center; gap: .7em; font-size: .84em; font-weight: 600; margin: .75em 0!important; position: relative }
+.tgl i { flex: none; width: 2.3em; height: 1.3em; border-radius: 1em; background: var(--line); position: relative; transition: background-color .3s .35s }
+.tgl i:after { content: ''; position: absolute; left: .17em; top: .17em; width: .96em; height: .96em; border-radius: 50%; background: var(--cream); transition: transform .3s .35s }
+.sel, .peer { background: #092532; border-radius: .7em; padding: .6em .8em; font-size: .8em; color: var(--muted)!important }
+.peer { border: 1.5px solid transparent; margin-top: .8em!important; font-weight: 700; color: var(--cream)!important; position: relative; transition: border-color .3s .35s, background-color .3s .35s }
+.peer small { color: var(--muted); font-weight: 500 }
+.btn { position: relative; margin-top: .9em!important; padding: .65em; text-align: center; font-size: .86em; font-weight: 800; background: var(--amber); color: var(--sea)!important; border-radius: 2em; transition: background-color .3s .35s, color .3s .35s }
+.btn.small { background: #14404b; color: var(--cream)!important; margin: .4em 0!important; width: 11em }
+.from3 { display: none }
+.stage[data-step="3"] .until3 { display: none }
+.stage[data-step="3"] .from3 { display: inline }
+.stage[data-step="3"] .btn:not(.small) { background: #14404b; color: var(--cream)!important }
+.live { margin-top: 1em; text-align: center; opacity: 0; transition: opacity .4s .5s }
+.live strong { margin: 0 }
+.live small { font-size: .76em; color: var(--muted) }
+.film, .call { position: relative; margin-top: 1em; height: 7.4em; border-radius: .7em; background: linear-gradient(#0c3040,#124a55); display: grid; place-items: center }
+.call { grid-template-columns: 1fr 1fr; gap: .5em; padding: .6em .6em 2.2em; background: #092532; opacity: .35; transition: opacity .4s }
+.call span { width: 100%; height: 100%; border-radius: .5em; background: radial-gradient(circle at 50% 38%,var(--aqua) 0 19%,transparent 20%),radial-gradient(ellipse at 50% 105%,var(--aqua) 0 40%,transparent 41%),#14404b }
+.call span+span { filter: hue-rotate(190deg) }
+.call em { position: absolute; left: 1em; bottom: .75em; font-size: .72em; color: var(--muted) }
+.call .bars { position: absolute; right: .8em; bottom: .45em; font-size: .4em }
+.bars { display: inline-flex; align-items: center; gap: .36em; height: 4em }
+.bars b { width: .56em; height: 100%; border-radius: 1em; background: var(--amber); transform: scaleY(.18) }
+.live .bars { margin-top: .5em; font-size: .8em }
+.code { position: absolute; right: 1.1em; top: 1.1em; width: 11.5em; opacity: 0; transition: opacity .3s .5s }
+.qr { display: block; width: 100%; border-radius: .5em }
+.cam, .web { position: absolute; inset: 0; transition: opacity .4s }
+.cam { background: #06303c; display: grid; place-items: center; opacity: 0 }
+.cam .qr { width: 62%; transform: rotate(-4deg) }
+.cam b { position: absolute; width: 74%; aspect-ratio: 1; border: .25em solid var(--amber); border-radius: 1.2em }
+.web { padding: 2em 1em; text-align: center; background: #011621 }
+.web .big { width: 78%; margin: 1em auto; display: block }
+/* What is switched on at each step */
+.stage:is([data-step="1"],[data-step="2"],[data-step="3"]) .tgl:is([data-on="0"],[data-on="1"]) i,
+.stage:is([data-step="2"],[data-step="3"]) .tgl[data-on="2"] i { background: var(--aqua) }
+.stage:is([data-step="1"],[data-step="2"],[data-step="3"]) .tgl:is([data-on="0"],[data-on="1"]) i:after,
+.stage:is([data-step="2"],[data-step="3"]) .tgl[data-on="2"] i:after { transform: translateX(1em) }
+.stage:is([data-step="2"],[data-step="3"]) .peer { border-color: var(--amber); background: #14343f }
+.stage .code { opacity: 1 }
+.stage[data-step="1"] .web { opacity: 1 }
+.stage[data-step="2"] .cam { opacity: 1 }
+.stage[data-step="2"] .web { opacity: 0 }
+.stage[data-step="3"] :is(.live,.call) { opacity: 1 }
+@media (max-width: 1040px) { .pc { font-size: 13px } .ph { font-size: 13px } .stage { height: 340px } }
+@media (max-width: 800px) {
+  .route.played ol { grid-template-columns: 1fr; gap: 16px }
+  .route.played li { padding: 0 0 0 16px; border-top: 0; border-left: 3px solid var(--line) }
+  .route.played li:before { display: inline; margin-right: 8px }
+  .stage { height: 400px; margin-top: 22px }
+  .pc { font-size: clamp(8px,2.45vw,14px); left: 2.6em; bottom: auto; top: 0; height: 18.5em }
+  .pc.second { left: auto; right: 2.4em; top: auto; bottom: 40px; height: 20.5em; width: 21em }
+  .stage:has(.second) { height: 440px }
+  .ph { font-size: 11.5px; right: 2% }
+  .lane { left: 4%; right: 48% }
+  .lane span { width: 46px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ping { animation: ping 4.5s ease-out infinite; transform-origin: 822px 330px }
+  .ping:nth-of-type(2) { animation-delay: .5s } .ping:nth-of-type(3) { animation-delay: 1s }
+  .swell { animation: drift 9s linear infinite } .swell+.swell { animation-duration: 13s; animation-direction: reverse }
+  .features>div svg path { stroke-dasharray: 120; animation: draw 1.4s ease-out both; animation-timeline: view(); animation-range: entry 10% cover 40% }
+  .sea .w1 { animation: tide 4s linear infinite } .sea .w2 { animation: tide 6s linear infinite reverse }
+  .stage[data-step="3"] .lane span { animation: sail 5s linear infinite }
+  .stage[data-step="3"] .lane span+span { animation-delay: 2.5s }
+  .flow-left .lane span { animation-direction: reverse!important }
+  .stage[data-step="3"] .bars b, .film .bars b { animation: beat .9s ease-in-out infinite alternate }
+  .bars b:nth-child(2) { animation-delay: -.5s!important } .bars b:nth-child(3) { animation-delay: -.2s!important } .bars b:nth-child(4) { animation-delay: -.75s!important } .bars b:nth-child(5) { animation-delay: -.35s!important }
+  .stage[data-step="1"] [data-tap="1"]:after, .stage[data-step="2"] [data-tap="2"]:after, .stage[data-step="3"] [data-tap="3"]:after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 3em; height: 3em; margin: -1.5em; border-radius: 50%; background: var(--cream); opacity: 0; animation: tap .7s ease-out }
+  .stage .tgl[data-tap]:after { left: 1.1em!important }
+  .stage[data-step="2"] .cam b { animation: focus .8s ease-out .3s both }
+  .still *, .still .bars b { animation-play-state: paused!important }
+}
+/* With motion off, the ferries wait in mid-crossing. */
+@media (prefers-reduced-motion: reduce) {
+  .ping { opacity: .5 }
+  .stage[data-step="3"] .lane span { opacity: 1; left: 20% } .stage .lane span+span { display: none }
+  .bars b:nth-child(odd) { transform: scaleY(.6) } .bars b:nth-child(even) { transform: scaleY(.9) }
+}
+@keyframes ping { 0% { opacity: 0; transform: scale(.75) } 12% { opacity: .9 } 45%,100% { opacity: 0; transform: scale(1.12) } }
+@keyframes drift { to { transform: translateX(200px) } }
+@keyframes tide { to { transform: translateX(80px) } }
+@keyframes draw { from { stroke-dashoffset: 120 } to { stroke-dashoffset: 0 } }
+@keyframes beat { from { transform: scaleY(.2) } to { transform: scaleY(1) } }
+@keyframes tap { 0% { opacity: .55; transform: scale(.3) } 100% { opacity: 0; transform: scale(1.3) } }
+@keyframes focus { from { transform: scale(1.3); opacity: 0 } }
+@keyframes sail { 0% { left: -10%; opacity: 0; transform: rotate(-2deg) } 12% { opacity: 1 } 50% { transform: translateY(-3px) rotate(2deg) } 88% { opacity: 1 } 100% { left: calc(110% - 62px); opacity: 0; transform: rotate(-2deg) } }
