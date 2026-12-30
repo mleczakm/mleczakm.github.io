@@ -1,18 +1,18 @@
 'use strict';
-// SoundFerry in the browser. The connection goes straight to the computer over
+// @name@ in the browser. The connection goes straight to the computer over
 // WebRTC. The link in the QR code holds everything the handshake needs: the
 // address, the computer's certificate fingerprint, and a secret token.
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const lang = params.get('lang') || (navigator.language.startsWith('pl') ? 'pl' : 'en');
+const lang = params.get('lang') || '@lang@';
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const MOBILE = IOS || /Android/.test(navigator.userAgent);
 
 const PL = {
   about: 'O aplikacji', welcome: 'Słuchaj komputera na tym telefonie',
-  w1: 'Otwórz SoundFerry na komputerze i włącz „Others can listen to”.', w2: 'Kliknij „Show QR code”.',
+  w1: 'Otwórz @name@ na komputerze i włącz „Others can listen to”.', w2: 'Kliknij „Show QR code”.',
   w3: 'Zeskanuj kod aparatem tego telefonu i otwórz link.', paste: 'Albo wklej tu link',
-  badlink: 'To nie jest link z SoundFerry. Skopiuj go jeszcze raz z komputera.',
+  badlink: 'To nie jest link z @name@. Skopiuj go jeszcze raz z komputera.',
   listen: 'Słuchaj', talk: 'Użyj jako mikrofonu', volume: 'Głośność', delay: 'Opóźnienie',
   low: 'Małe', balanced: 'Średnie', stable: 'Stabilne', device: 'To połączenie', address: 'Adres komputera',
   addresshint: 'Jeśli adres komputera się zmienił, wpisz nowy albo zeskanuj kod jeszcze raz.',
@@ -25,7 +25,7 @@ const MSG = {
     computer: 'Computer', connect: 'Connect', disconnect: 'Disconnect', connecting: 'Connecting…', ready: 'Ready to connect',
     playing: ms => `Playing, ${ms} ms behind`, silent: 'Connected. Nothing is playing on the computer yet', speaking: 'This phone’s microphone is on',
     waiting: 'Buffering…', retry: 'Connection lost. Trying again…',
-    noanswer: 'No answer. Check that SoundFerry is open on the computer and that this phone is on the same Wi-Fi. If the address changed, scan the code again.',
+    noanswer: 'No answer. Check that @name@ is open on the computer and that this phone is on the same Wi-Fi. If the address changed, scan the code again.',
     'not-sharing': 'Turn on “Others can listen to” on the computer.', 'not-accepting': 'Turn on “Others can send sound here” on the computer.',
     nothing: 'Turn on Listen, the microphone, or both.', mic: 'Allow the microphone for this page in the browser’s settings.', old: 'This browser is too old. Update it and try again.',
   },
@@ -33,7 +33,7 @@ const MSG = {
     computer: 'Komputer', connect: 'Połącz', disconnect: 'Rozłącz', connecting: 'Łączenie…', ready: 'Gotowe do połączenia',
     playing: ms => `Gra, opóźnienie ${ms} ms`, silent: 'Połączono. Na komputerze nic jeszcze nie gra', speaking: 'Mikrofon telefonu jest włączony',
     waiting: 'Buforowanie…', retry: 'Utracono połączenie. Próbuję ponownie…',
-    noanswer: 'Brak odpowiedzi. Sprawdź, czy SoundFerry jest otwarty na komputerze i czy telefon jest w tej samej sieci Wi-Fi. Jeśli adres się zmienił, zeskanuj kod jeszcze raz.',
+    noanswer: 'Brak odpowiedzi. Sprawdź, czy @name@ jest otwarty na komputerze i czy telefon jest w tej samej sieci Wi-Fi. Jeśli adres się zmienił, zeskanuj kod jeszcze raz.',
     'not-sharing': 'Włącz na komputerze „Others can listen to”.', 'not-accepting': 'Włącz na komputerze „Others can send sound here”.',
     nothing: 'Włącz słuchanie, mikrofon albo jedno i drugie.', mic: 'Zezwól tej stronie na mikrofon w ustawieniach przeglądarki.', old: 'Ta przeglądarka jest za stara. Zaktualizuj ją i spróbuj ponownie.',
   },
@@ -42,14 +42,15 @@ const MSG = {
 document.documentElement.lang = lang === 'pl' ? 'pl' : 'en';
 if (lang === 'pl') {
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = PL[e.dataset.t] ?? EN[e.dataset.t]; });
-  document.querySelector('header a').href = '/aplikacje/soundferry/';
+  document.querySelector('header a').href = '/aplikacje/@slug@/';
 }
 
 // ---- Saved computers ----
 
+// AudioAhoy continues the original browser installation. Keep GrajTam separate.
 const store = {
-  get(k, d) { try { return JSON.parse(localStorage.getItem('sf-' + k)) ?? d; } catch { return d; } },
-  set(k, v) { try { localStorage.setItem('sf-' + k, JSON.stringify(v)); } catch { /* private mode: lasts for this visit */ } },
+  get(k, d) { try { return JSON.parse(localStorage.getItem('@slug@-' + k) ?? ('@slug@' === 'audioahoy' ? localStorage.getItem('sf-' + k) : null)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('@slug@-' + k, JSON.stringify(v)); } catch { /* private mode: lasts for this visit */ } },
 };
 let devices = store.get('devices', []);
 let current = devices[0];
@@ -96,7 +97,7 @@ function answerFor(d, mid) {
 async function openSound() {
   if (!ctx) {
     ctx = new AudioContext({ latencyHint: 'interactive' });
-    await ctx.audioWorklet.addModule('/aplikacje/soundferry/app/audio-worklet.js');
+    await ctx.audioWorklet.addModule('/aplikacje/@slug@/app/audio-worklet.js');
     gain = ctx.createGain();
     gain.gain.value = +$('volume').value;
     if (MOBILE) {
@@ -282,7 +283,7 @@ function deviceName() {
 
 function mediaSession() {
   if (!navigator.mediaSession) return;
-  navigator.mediaSession.metadata = new MediaMetadata({ title: current.name || 'SoundFerry', artist: 'SoundFerry', artwork: [{ src: '/aplikacje/soundferry/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+  navigator.mediaSession.metadata = new MediaMetadata({ title: current.name || '@name@', artist: '@name@', artwork: [{ src: '/aplikacje/@slug@/icon-512.png', sizes: '512x512', type: 'image/png' }] });
   navigator.mediaSession.playbackState = 'playing';
   for (const a of ['pause', 'stop']) try { navigator.mediaSession.setActionHandler(a, stop); } catch { /* not supported */ }
   try { navigator.mediaSession.setActionHandler('play', start); } catch { /* not supported */ }
@@ -303,8 +304,8 @@ function meter(p) { peak = Math.max(peak * 0.8, p); }
   peak *= 0.97;
   const t = performance.now() / 160;
   bars.forEach((b, i) => {
-    const h = 8 + shown * SHAPE[i] * 62 * (0.82 + 0.18 * Math.sin(t + i * 1.9));
-    b.setAttribute('d', `M${112 + i * 24} 84v${-h.toFixed(1)}`);
+    const h = 8 + shown * SHAPE[i] * 30 * (0.82 + 0.18 * Math.sin(t + i * 1.9));
+    b.setAttribute('d', `M${112 + i * 24} 156v${-h.toFixed(1)}`);
   });
   requestAnimationFrame(draw);
 })();
@@ -368,5 +369,5 @@ let installer;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; $('install').hidden = false; });
 $('install').onclick = async () => { $('install').hidden = true; await installer?.prompt(); };
 if (IOS && !navigator.standalone && current) $('ios').hidden = false;
-navigator.serviceWorker?.register('/aplikacje/soundferry/app/sw.js').catch(() => {});
+navigator.serviceWorker?.register('/aplikacje/@slug@/app/sw.js').catch(() => {});
 render();

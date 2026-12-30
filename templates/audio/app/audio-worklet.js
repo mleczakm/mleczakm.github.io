@@ -1,5 +1,5 @@
 // Runs on the browser's audio thread. `Player` mirrors core/src/jitter.rs in the
-// SoundFerry repository: it orders packets, hides gaps and follows the
+// @name@ repository: it orders packets, hides gaps and follows the
 // computer's clock. `Mic` turns the microphone into packets.
 const TAPS = 64, HALF = 32, PHASES = 512, RATE = 48000;
 

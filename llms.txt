@@ -8,9 +8,10 @@
 - [BLIK shops, bookings, rentals and fundraising](https://mleczakm.github.io/platnosci-blik/)
 - [Szkatułka Bajek, closed Android test (Polish)](https://mleczakm.github.io/aplikacje/szkatulka-bajek/) — audio stories for children: offline, screen off, no ads, accounts or analytics
 - [Szkatułka Bajek, closed Android test (English)](https://mleczakm.github.io/aplikacje/szkatulka-bajek/en/) — the app itself and its stories are in Polish
-- [SoundFerry (Polish)](https://mleczakm.github.io/aplikacje/soundferry/) — przesyłanie dźwięku między komputerem a telefonem przez Wi-Fi lub USB
-- [SoundFerry (English)](https://mleczakm.github.io/aplikacje/soundferry/en/) — local audio streaming between Windows, macOS, Linux and Android
-- [SoundFerry web app](https://mleczakm.github.io/aplikacje/soundferry/app/) — installable player for any phone browser, paired with the desktop app by QR code
+- [GrajTam (Polish)](https://mleczakm.github.io/aplikacje/grajtam/) — przesyłanie dźwięku między komputerem a telefonem przez Wi-Fi lub USB
+- [AudioAhoy (English)](https://mleczakm.github.io/aplikacje/audioahoy/) — local audio streaming between Windows, macOS, Linux and Android
+- [Odtwarzacz GrajTam](https://mleczakm.github.io/aplikacje/grajtam/app/)
+- [AudioAhoy web app](https://mleczakm.github.io/aplikacje/audioahoy/app/) — installable player for any phone browser, paired with the desktop app by QR code
 - [BezReszty organizer verification](https://mleczakm.github.io/platnosci-blik/#weryfikacja)
 - [Blog (Polish)](https://mleczakm.github.io/blog/) — production engineering notes; RSS: https://mleczakm.github.io/blog/rss.xml
 - [Blog (English)](https://mleczakm.github.io/blog/en/) — translated articles; RSS: https://mleczakm.github.io/blog/en/rss.xml

@@ -2,12 +2,12 @@
 // Turns the static diagrams under "What do you want to connect?" into a small
 // play-through of the real apps, in step with the written instructions. Without
 // JavaScript the diagrams stay as they are. The mock-ups are decorative (their
-// container is aria-hidden) and use the app's own English labels.
+// container is aria-hidden) and use the app’s localized labels.
 (() => {
   const pl = document.documentElement.lang === 'pl';
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const bars = '<i class="bars"><b></b><b></b><b></b><b></b><b></b></i>';
-  const boat = '<svg viewBox="6 6 52 42"><path d="M16 31v-5M24 31V17M32 31V11M40 31V21M48 31v-7" fill="none" stroke="#ffb44d" stroke-width="5.25" stroke-linecap="round"/><path d="M8 37h48l-8 9H15Z" fill="#ffb44d"/></svg>';
+  const symbol = '<svg viewBox="0 0 64 64">@mark@</svg>';
   const row = (text, on, tap = on) => `<p class="tgl" data-on="${on}" data-tap="${tap}"><i></i>${text}</p>`;
   const button = (text, tap, after) => `<p class="btn" data-tap="${tap}"><span class="until3">${text}</span><span class="from3">${after}</span></p>`;
   const laptop = (body, side = '') => `<div class="dev pc ${side}"><div class="scr">${body}</div><u></u></div>`;
@@ -26,12 +26,12 @@
   const scenes = [
     { flow: 'right', html: laptop(`<h4>This computer</h4><strong>Studio</strong>${row('Others can listen to', 1)}<p class="sel">Everything this computer plays</p><div class="film">${bars}</div>`)
       + phone(`<h4>Connect to another device</h4>${peer('Studio')}${row('Listen to it on this phone', 0, 0)}${button('Connect', 3, 'Disconnect')}<div class="live"><strong>Studio</strong><small>24-bit 48 kHz</small>${bars}</div>`) },
-    { flow: 'left', html: laptop(`<h4>This computer</h4><strong>Studio</strong>${row('Others can send sound here', 1)}<p class="sel">Virtual microphone for other apps</p><div class="call"><span></span><span></span><em>SoundFerry-Microphone</em>${bars}</div>`)
+    { flow: 'left', html: laptop(`<h4>This computer</h4><strong>Studio</strong>${row('Others can send sound here', 1)}<p class="sel">Virtual microphone for other apps</p><div class="call"><span></span><span></span><em>@name@-Microphone</em>${bars}</div>`)
       + phone(`<h4>Connect to another device</h4>${peer('Studio')}${row('Send it this phone’s sound', 2, 0)}${button('Connect', 3, 'Disconnect')}<div class="live"><strong>Microphone</strong><small>24-bit 48 kHz</small>${bars}</div>`) },
     { flow: 'right', html: laptop(`<h4>This computer</h4><strong>Laptop</strong>${row('Others can listen to', 1)}<p class="sel">Everything this computer plays</p><div class="film">${bars}</div>`)
       + laptop(`<h4>Connect to another device</h4>${peer('Laptop')}${row('Listen to it on', 0, 0)}<p class="sel">Default speakers</p>${button('Connect', 3, 'Disconnect')}<div class="live">${bars}</div>`, 'second') },
     { flow: 'right', html: laptop(`<h4>This computer</h4><strong>Studio</strong>${row('Others can listen to', 1)}<p class="btn small" data-tap="1">Show QR code</p><div class="code" data-on="1">${qr()}</div>`)
-      + phone(`<div class="cam">${qr()}<b></b></div><div class="web">${boat.replace('<svg', '<svg class="big"')}<strong>Studio</strong>${button('Connect', 3, 'Disconnect')}<div class="live"><small>Playing, 80 ms behind</small></div></div>`) },
+      + phone(`<div class="cam">${qr()}<b></b></div><div class="web">${symbol.replace('<svg', '<svg class="big"')}<strong>Studio</strong>${button('Connect', 3, 'Disconnect')}<div class="live"><small>Playing, 80 ms behind</small></div></div>`) },
   ];
   const wave = (cls, y) => `<path class="${cls}" d="M-80 ${y}q20-9 40 0${'t40 0'.repeat(26)}"/>`;
   const TIMES = [2600, 2600, 8000];
@@ -41,7 +41,7 @@
     if (!scenes[i]) return null;
     stage.className = `stage flow-${scenes[i].flow}`;
     stage.innerHTML = `<svg class="sea" viewBox="0 0 900 60" preserveAspectRatio="none">${wave('w2', 14)}${wave('w1', 26)}</svg>`
-      + `<div class="lane"><span>${boat}</span><span>${boat}</span></div>${scenes[i].html}`;
+      + `<div class="lane"><span>${symbol}</span><span>${symbol}</span></div>${scenes[i].html}`;
     route.classList.add('played');
     const show = n => { stage.dataset.step = n; steps.forEach((s, k) => s.classList.toggle('now', k === n - 1)); };
     return { route, show };

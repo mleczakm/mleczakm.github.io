@@ -14,9 +14,7 @@ a { color: var(--aqua); text-underline-offset: .2em; padding: 12px 0 }
 p { color: var(--muted); margin: 6px 0 0 }
 .bad { color: #ff9d8a }
 :focus-visible, .chip:has(:focus-visible) { outline: 3px solid var(--aqua); outline-offset: 3px }
-#ferry { display: block; width: 100%; margin: 8px 0 12px; overflow: hidden }
-.wave { fill: none; stroke: var(--aqua); stroke-width: 7; stroke-linecap: round }
-.wave.far { opacity: .35; stroke-width: 5 }
+#signal { display: block; width: 100%; margin: 8px 0 12px; overflow: hidden }
 #player { text-align: center }
 #status { min-height: 1.6em }
 ol { padding-left: 22px; color: var(--muted) }
@@ -43,11 +41,4 @@ details .quiet { margin-top: 16px }
 #others button { width: 100%; margin-top: 10px }
 #install { width: 100%; margin-top: 26px }
 #ios { margin-top: 26px; text-align: center }
-@media (prefers-reduced-motion: no-preference) {
-  .wave { animation: drift 5s linear infinite }
-  .wave.far { animation-duration: 8s; animation-direction: reverse }
-  #boat { animation: bob 5s ease-in-out infinite; transform-origin: 160px 125px }
-}
-@keyframes drift { to { transform: translateX(80px) } }
-@keyframes bob { 0%,100% { transform: translateY(1px) rotate(-1deg) } 50% { transform: translateY(-3px) rotate(1deg) } }
-@media (max-height: 700px) { #ferry { max-height: 130px } }
+@media (max-height: 700px) { #signal { max-height: 130px } }

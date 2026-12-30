@@ -7,3 +7,20 @@ __pycache__/
 /en/index.html
 /blog/
 /_site/
+# Generated from templates/audio by scripts/audio_pages.py
+/aplikacje/audioahoy/style.css
+/aplikacje/audioahoy/demo.js
+/aplikacje/audioahoy/signal.svg
+/aplikacje/audioahoy/site.webmanifest
+/aplikacje/audioahoy/app/*.js
+/aplikacje/audioahoy/app/*.css
+/aplikacje/audioahoy/app/index.html
+/aplikacje/audioahoy/app/manifest.webmanifest
+/aplikacje/grajtam/style.css
+/aplikacje/grajtam/demo.js
+/aplikacje/grajtam/signal.svg
+/aplikacje/grajtam/site.webmanifest
+/aplikacje/grajtam/app/*.js
+/aplikacje/grajtam/app/*.css
+/aplikacje/grajtam/app/index.html
+/aplikacje/grajtam/app/manifest.webmanifest

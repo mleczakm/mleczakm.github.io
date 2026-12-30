@@ -1,6 +1,6 @@
 {
-  "name": "SoundFerry",
-  "short_name": "SoundFerry",
+  "name": "@name@",
+  "short_name": "@name@",
   "scope": "./",
   "display": "browser",
   "theme_color": "#011621",
