@@ -61,7 +61,7 @@ function readLink(text) {
 
 function remember(d) {
   const known = devices.find(x => x.print === d.print);
-  if (known) Object.assign(known, { address: d.address, token: d.token });
+  if (known) Object.assign(known, { ...d, name: d.name || known.name });
   const it = known || d;
   devices = [it, ...devices.filter(x => x !== it)];
   current = it;
@@ -83,13 +83,14 @@ let ctx, player, gain, micStream, micNode, link, wanted = false, retry = 0, retr
 
 /** The answer the computer would give, written on its behalf. */
 function answerFor(d, mid) {
-  const [ip, port] = d.address.split(':');
+  // The latest address first, then others it has used: Wi-Fi, cable, dock...
+  const places = [...new Set([d.address, ...(d.at || [])])].slice(0, 8);
   return ['v=0', 'o=- 1 1 IN IP4 0.0.0.0', 's=-', 't=0 0', 'a=ice-lite', `a=group:BUNDLE ${mid}`,
     'm=application 9 UDP/DTLS/SCTP webrtc-datachannel', 'c=IN IP4 0.0.0.0', `a=mid:${mid}`,
     'a=ice-ufrag:soundferry', `a=ice-pwd:${d.token}`,
     `a=fingerprint:sha-256 ${d.print.toUpperCase().match(/../g).join(':')}`, 'a=setup:passive',
     'a=sctp-port:5000', 'a=max-message-size:65536',
-    `a=candidate:1 1 udp 2130706431 ${ip} ${port} typ host`, 'a=end-of-candidates', ''].join('\r\n');
+    ...places.map((a, i) => `a=candidate:${i + 1} 1 udp ${2130706431 - i * 256} ${a.replace(':', ' ')} typ host`), 'a=end-of-candidates', ''].join('\r\n');
 }
 
 async function openSound() {
@@ -137,31 +138,80 @@ function closeLink() {
   meter(0);
 }
 
-async function connect() {
-  closeLink();
-  clearTimeout(retryTimer);
-  const d = current, pc = new RTCPeerConnection();
+/** Opens a channel to one computer without starting any sound. */
+function dial(d, onopen) {
+  const pc = new RTCPeerConnection();
   const control = pc.createDataChannel('control', { negotiated: true, id: 1 });
   const audio = pc.createDataChannel('audio', { negotiated: true, id: 2, ordered: false, maxPacketLifeTime: 200 });
   audio.binaryType = 'arraybuffer';
-  const l = link = { pc, control, live: false, heard: performance.now() };
+  const l = { d, pc, control, audio, live: false, heard: performance.now() };
+  control.onopen = () => onopen(l);
+  pc.createOffer().then(async offer => {
+    await pc.setLocalDescription(offer);
+    await pc.setRemoteDescription({ type: 'answer', sdp: answerFor(d, /a=mid:(\S+)/.exec(offer.sdp)[1]) });
+  }).catch(() => {});
+  return l;
+}
+
+const refused = new Map(); // computers that are on but not sharing, and since when
+let round = 0;
+
+/**
+ * Finds a computer to play from. The first time, only the chosen one will do.
+ * After losing it, others used before are tried too, but it always goes first:
+ * another one is used only if the current one stays silent for a moment longer.
+ */
+function connect() {
+  closeLink();
+  clearTimeout(retryTimer);
+  const mine = ++round;
+  const free = devices.filter(d => d === current || !(performance.now() - refused.get(d) < 60000));
+  const calls = (retry ? free : [current]).map(d => dial(d, answered));
+  let done = false, reserve;
+  const finish = l => {
+    if (done) return;
+    done = true;
+    calls.filter(c => c !== l).forEach(c => c.pc.close());
+    if (mine !== round || !wanted) l?.pc.close();
+    else if (l) adopt(l);
+    else missed();
+  };
+  function answered(l) {
+    if (l.d === current) finish(l);
+    else if (!reserve) { reserve = l; setTimeout(() => finish(reserve), 2000); }
+  }
+  setTimeout(() => { if (!reserve) finish(); }, retry ? 4000 : 6000);
+}
+
+/** Starts the sound over a channel that is open. */
+function adopt(l) {
+  link = l;
+  const { d, pc, control, audio } = l;
+  l.heard = performance.now();
   l.timer = setInterval(() => {
-    const quiet = performance.now() - l.heard;
-    if (quiet > (l.live ? 4000 : 6000)) return lose(l);
+    if (performance.now() - l.heard > 4000) return lose(l);
     if (control.readyState === 'open') control.send(JSON.stringify({ t: 'ping', n: Math.round(performance.now()) }));
   }, 1000);
   pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState)) lose(l); };
-  control.onopen = () => control.send(JSON.stringify({ t: 'start', name: deviceName(), listen: $('listen').checked, talk: $('talk').checked }));
   control.onmessage = async ({ data }) => {
     l.heard = performance.now();
     const m = JSON.parse(data);
     if (link !== l) return;
     if (m.t === 'bye') lose(l);
-    if (m.t === 'error') { stop(); say(MSG[m.code] || m.code, true); }
+    if (m.t === 'pong' && m.at) {
+      const at = [...new Set([...m.at, d.address, ...(d.at || [])])].slice(0, 8);
+      if (String(at) !== String(d.at)) { d.at = at; store.set('devices', devices); }
+    }
+    if (m.t === 'error') {
+      if (retry && devices.length > 1) { refused.set(d, performance.now()); return lose(l); }
+      stop();
+      say(MSG[m.code] || m.code, true);
+    }
     if (m.t === 'ok') {
       l.live = true;
       retry = 0;
-      if (d.name !== m.name) { d.name = m.name; store.set('devices', devices); }
+      d.name = m.name;
+      remember(d);
       player = new AudioWorkletNode(ctx, 'sf-player', { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { frame: m.frame, mode: mode() } });
       player.port.onmessage = ({ data }) => { stats = data; if ($('listen').checked) meter(data.peak); };
       player.connect(gain);
@@ -171,22 +221,25 @@ async function connect() {
     }
   };
   audio.onmessage = ({ data }) => { l.heard = performance.now(); player?.port.postMessage(data, [data]); };
-  try {
-    const offer = await pc.createOffer();
-    await pc.setLocalDescription(offer);
-    await pc.setRemoteDescription({ type: 'answer', sdp: answerFor(d, /a=mid:(\S+)/.exec(offer.sdp)[1]) });
-  } catch { lose(l); }
+  control.send(JSON.stringify({ t: 'start', name: deviceName(), listen: $('listen').checked, talk: $('talk').checked }));
+}
+
+function missed() {
+  if (!retry) { stop(); return say(MSG.noanswer, true); }
+  again();
 }
 
 function lose(l) {
   if (link !== l) return;
-  const live = l.live;
   closeLink();
-  if (!wanted) return;
-  if (!live && !retry) { stop(); return say(MSG.noanswer, true); }
-  // Once connected, keep trying for as long as it takes.
+  if (wanted) again();
+}
+
+/** Once connected, keeps trying for as long as it takes. */
+function again() {
   retry++;
-  retryTimer = setTimeout(connect, Math.min(retry, 10) * 1000);
+  clearTimeout(retryTimer);
+  retryTimer = setTimeout(connect, retry < 15 ? 300 : 5000);
   render();
 }
 
@@ -203,6 +256,7 @@ async function start() {
 
 function stop() {
   wanted = false;
+  round++;
   clearTimeout(retryTimer);
   closeLink();
   $('out').pause();
@@ -215,7 +269,7 @@ function stop() {
 function hurry() {
   if (!wanted) return;
   ctx?.resume();
-  if (!link) connect();
+  if (!link && retry) { retry = 1; connect(); }
 }
 addEventListener('online', hurry);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) hurry(); });
