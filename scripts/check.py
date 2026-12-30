@@ -30,7 +30,8 @@ blog_pages=sorted(str(p.relative_to(ROOT)) for p in (ROOT/'blog').rglob('index.h
 assert 'blog/index.html' in blog_pages and len(blog_pages)>1, 'Blog not built. Run: cd blog-src && npm ci && npm run build'
 tester_page = 'aplikacje/szkatulka-bajek/index.html'
 tester_pages = {'pl': tester_page, 'en': 'aplikacje/szkatulka-bajek/en/index.html'}
-pages={p: Page(ROOT/p) for p in ('index.html','en/index.html','platnosci-blik/index.html',*tester_pages.values(),*blog_pages)}
+soundferry = {'pl': 'aplikacje/soundferry/index.html', 'en': 'aplikacje/soundferry/en/index.html'}
+pages={p: Page(ROOT/p) for p in ('index.html','en/index.html','platnosci-blik/index.html',*tester_pages.values(),*soundferry.values(),*blog_pages)}
 for file, page in pages.items():
     assert not page.duplicate, (file, page.duplicate)
     for ref in page.refs:
@@ -45,6 +46,23 @@ for file, page in pages.items():
             assert unquote(u.fragment) in Page(target).ids, f'{file}: missing fragment {ref}'
     print(f'OK links and unique IDs: {file}')
 def alternates(page): return {a['hreflang']: urlsplit(a['href']).path for t,a in page.tags if t=='link' and a.get('rel')=='alternate' and a.get('hreflang')}
+for lang, file in soundferry.items():
+    page = pages[file]
+    tags = page.tags
+    url = 'https://mleczakm.github.io/' + file.removesuffix('index.html')
+    meta = {a.get('property') or a.get('name'): a.get('content') for t, a in tags if t == 'meta'}
+    assert next(a['lang'] for t, a in tags if t == 'html') == lang
+    assert sum(t == 'h1' for t, a in tags) == 1
+    assert next(a['href'] for t, a in tags if t == 'link' and a.get('rel') == 'canonical') == meta['og:url'] == url
+    assert alternates(page) == {'pl': '/aplikacje/soundferry/', 'en': '/aplikacje/soundferry/en/', 'x-default': '/aplikacje/soundferry/'}
+    schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page.path.read_text(), re.S)[1])
+    assert schema['url'] == url and schema['inLanguage'] == lang
+    assert schema['image'][0] == meta['og:image'] == meta['twitter:image']
+    for image in schema['image']:
+        assert (ROOT / image.removeprefix('https://mleczakm.github.io/')).is_file(), image
+    assert f'<loc>{url}</loc>' in (ROOT / 'sitemap.xml').read_text()
+assert pages[soundferry['pl']].ids == pages[soundferry['en']].ids, 'SoundFerry: section IDs differ'
+
 for lang, file in tester_pages.items():
     tags = pages[file].tags
     assert next(a['lang'] for t, a in tags if t == 'html') == lang, f'{file}: html lang should be {lang}'

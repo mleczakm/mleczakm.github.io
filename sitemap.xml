@@ -48,4 +48,17 @@
         <xhtml:link rel="alternate" hreflang="x-default" href="https://mleczakm.github.io/aplikacje/szkatulka-bajek/" />
     </url>
 
+    <!-- SoundFerry -->
+    <url>
+        <loc>https://mleczakm.github.io/aplikacje/soundferry/</loc>
+        <xhtml:link rel="alternate" hreflang="pl" href="https://mleczakm.github.io/aplikacje/soundferry/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://mleczakm.github.io/aplikacje/soundferry/en/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mleczakm.github.io/aplikacje/soundferry/" />
+    </url>
+    <url>
+        <loc>https://mleczakm.github.io/aplikacje/soundferry/en/</loc>
+        <xhtml:link rel="alternate" hreflang="pl" href="https://mleczakm.github.io/aplikacje/soundferry/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://mleczakm.github.io/aplikacje/soundferry/en/" />
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://mleczakm.github.io/aplikacje/soundferry/" />
+    </url>
 </urlset>

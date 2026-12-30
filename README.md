@@ -7,6 +7,7 @@ Static Polish/English portfolio and blog: business AI implementation, MCP integr
 - `/platnosci-blik/` — BLIK landing page in the same design system, with its permanent URL preserved. Includes BezReszty and its phone + mObywatel organizer verification process.
 - `/aplikacje/szkatulka-bajek/` — Android closed testing instructions. “Zostań testerem” opens the instructions directly without collecting an email address. Google Groups and Google Play handle enrollment. The separate contact and bug form at the bottom uses Formspree (`xaejlvrw`) through `@formspree/ajax` from unpkg, with a native POST fallback. The [manual invitation template](templates/szkatulka-bajek.eml) stays outside the Pages build.
 - `/aplikacje/szkatulka-bajek/en/` — English version of the page above. The app and its stories are in Polish, and the page says so. It is a separate static file that shares styles, script and images with the Polish page; `scripts/check.py` requires both to keep the same IDs, links and form. Change both files together. `karta-en.jpg` is its share image.
+- `/aplikacje/soundferry/` and `/aplikacje/soundferry/en/` — SoundFerry audio streaming. Both static pages share CSS, Manrope, and ferry artwork. Keep the two sets of instructions and localized social images in sync.
 - `/blog/` — Polish blog built with [Astro](https://astro.build) from `blog-src/`, with RSS (`/blog/rss.xml`) and its own sitemap (`/blog/sitemap.xml`, listed in `robots.txt`).
 
 ## Blog
