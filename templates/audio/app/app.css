@@ -5,8 +5,12 @@
 [hidden] { display: none !important }
 body { margin: 0; min-height: 100dvh; background: var(--sea); color: var(--cream); font: 500 16px/1.55 Manrope, sans-serif;
   padding: max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left)) }
-header, main { max-width: 440px; margin-inline: auto }
+header, .language, main { max-width: 440px; margin-inline: auto }
 header { display: flex; justify-content: space-between; align-items: center }
+header { gap: 12px; flex-wrap: wrap }
+.language { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--muted) }
+.language select { color: var(--cream); background: var(--card); border: 1px solid var(--line); border-radius: 12px; min-height: 44px; padding: 6px 12px; font: inherit; max-width: 100% }
+fieldset { min-width: 0 }
 h1 { font-size: 22px; font-weight: 800; letter-spacing: -.05em; margin: 0 }
 h1 b { color: var(--amber); font-weight: inherit }
 h2 { font-size: 28px; line-height: 1.15; letter-spacing: -.04em; font-weight: 800; margin: 0; text-wrap: balance; overflow-wrap: anywhere }

@@ -23,6 +23,10 @@
   <h1>@wordmark@</h1>
   <a data-t="about" href="/aplikacje/@slug@/">About</a>
 </header>
+<div class="language">
+  <label for="language" data-t="language">@text.language@</label>
+  <select id="language"></select>
+</div>
 <main>
   <!-- The bars follow the sound while it plays. -->
   <svg id="signal" viewBox="0 0 320 170" aria-hidden="true">
@@ -33,14 +37,14 @@
   </svg>
 
   <section id="welcome" hidden>
-    <h2 data-t="welcome">Hear your computer on this phone</h2>
+    <h2 data-t="welcome">@text.welcome@</h2>
     <ol>
-      <li data-t="w1">Open @name@ on the computer and turn on “Others can listen to”.</li>
-      <li data-t="w2">Click “Show QR code”.</li>
-      <li data-t="w3">Scan it with this phone’s camera and open the link.</li>
+      <li data-t="w1">@text.w1@</li>
+      <li data-t="w2">@text.w2@</li>
+      <li data-t="w3">@text.w3@</li>
     </ol>
-    <label><span data-t="paste">Or paste the link here</span><input id="paste" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…"></label>
-    <p id="badlink" class="bad" role="alert" hidden data-t="badlink">That isn’t a @name@ link. Copy it again from the computer.</p>
+    <label><span data-t="paste">@text.paste@</span><input id="paste" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…"></label>
+    <p id="badlink" class="bad" role="alert" hidden data-t="badlink">@text.badlink@</p>
   </section>
 
   <section id="player" hidden>
@@ -48,27 +52,27 @@
     <p id="status" role="status"></p>
     <button id="go" type="button"></button>
     <div class="row">
-      <label class="chip"><input type="checkbox" id="listen" checked><span data-t="listen">Listen</span></label>
-      <label class="chip"><input type="checkbox" id="talk"><span data-t="talk">Use as microphone</span></label>
+      <label class="chip"><input type="checkbox" id="listen" checked><span data-t="listen">@text.listen@</span></label>
+      <label class="chip"><input type="checkbox" id="talk"><span data-t="talk">@text.talk@</span></label>
     </div>
-    <label id="volrow"><span data-t="volume">Volume</span><input id="volume" type="range" min="0" max="1" step="0.01" value="1"></label>
+    <label id="volrow"><span data-t="volume">@text.volume@</span><input id="volume" type="range" min="0" max="1" step="0.01" value="1"></label>
     <fieldset>
-      <legend data-t="delay">Delay</legend>
-      <label class="chip"><input type="radio" name="mode" value="low"><span data-t="low">Low</span></label>
-      <label class="chip"><input type="radio" name="mode" value="balanced" checked><span data-t="balanced">Balanced</span></label>
-      <label class="chip"><input type="radio" name="mode" value="stable"><span data-t="stable">Stable</span></label>
+      <legend data-t="delay">@text.delay@</legend>
+      <label class="chip"><input type="radio" name="mode" value="low"><span data-t="low">@text.low@</span></label>
+      <label class="chip"><input type="radio" name="mode" value="balanced" checked><span data-t="balanced">@text.balanced@</span></label>
+      <label class="chip"><input type="radio" name="mode" value="stable"><span data-t="stable">@text.stable@</span></label>
     </fieldset>
     <details>
-      <summary data-t="device">This connection</summary>
-      <label><span data-t="address">Computer’s address</span><input id="address" autocomplete="off" spellcheck="false"></label>
-      <p data-t="addresshint">If the computer’s address changed, type the new one or scan the code again.</p>
-      <button id="forget" type="button" class="quiet" data-t="forget">Forget this computer</button>
+      <summary data-t="device">@text.device@</summary>
+      <label><span data-t="address">@text.address@</span><input id="address" autocomplete="off" spellcheck="false"></label>
+      <p data-t="addresshint">@text.addresshint@</p>
+      <button id="forget" type="button" class="quiet" data-t="forget">@text.forget@</button>
     </details>
     <div id="others"></div>
   </section>
 
-  <button id="install" type="button" class="quiet" hidden data-t="install">Install on this phone</button>
-  <p id="ios" hidden data-t="ios">To keep it on your home screen, tap Share, then “Add to Home Screen”.</p>
+  <button id="install" type="button" class="quiet" hidden data-t="install">@text.install@</button>
+  <p id="ios" hidden data-t="ios">@text.ios@</p>
 </main>
 <audio id="out" playsinline></audio>
 <script src="/aplikacje/@slug@/app/app.js"></script>

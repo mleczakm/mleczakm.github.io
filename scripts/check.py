@@ -67,6 +67,18 @@ for lang, file in audio_editions.items():
     for script in ('demo.js', 'app/app.js', 'app/audio-worklet.js', 'app/sw.js'):
         subprocess.run(['node', '--check', str(folder/script)], check=True)
     web_app = folder/'app'
+    player = Page(web_app/'index.html')
+    assert 'language' in player.ids and '@text.' not in player.path.read_text()
+    catalog = json.loads((ROOT/'templates/audio/languages.json').read_text())
+    keys = {a['data-t'] for _, a in player.tags if 'data-t' in a}
+    js = (web_app/'app.js').read_text()
+    keys.update(re.findall(r"MSG\.(\w+)", js))
+    keys.update(re.findall(r"say\('([a-z-]+)'", js))
+    keys.update(('not-sharing', 'not-accepting'))
+    for code, messages in catalog.items():
+        assert keys <= messages.keys(), (code, keys - messages.keys())
+        assert messages['name'] in js, code
+    assert lang in catalog and '@languages@' not in js
     manifest = json.loads((web_app/'manifest.webmanifest').read_text())
     site_manifest = json.loads((folder/'site.webmanifest').read_text())
     assert manifest['lang'] == site_manifest['lang'] == lang

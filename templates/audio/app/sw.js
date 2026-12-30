@@ -1,6 +1,6 @@
 // Keeps the app itself available without internet; only the sound needs the
 // local network. Pages come from the network first so updates arrive at once.
-const CACHE = '@slug@-app-1';
+const CACHE = '@slug@-app-2';
 const FILES = ['./', 'app.css', 'app.js', 'audio-worklet.js', 'manifest.webmanifest', '../icon.svg', '../icon-192.png',
   '/assets/manrope-latin.woff2', '/assets/manrope-latin-ext.woff2'];
 

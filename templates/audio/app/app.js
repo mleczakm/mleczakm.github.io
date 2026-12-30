@@ -4,46 +4,8 @@
 // address, the computer's certificate fingerprint, and a secret token.
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const lang = params.get('lang') || '@lang@';
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const MOBILE = IOS || /Android/.test(navigator.userAgent);
-
-const PL = {
-  about: 'O aplikacji', welcome: 'Słuchaj komputera na tym telefonie',
-  w1: 'Otwórz @name@ na komputerze i włącz „Others can listen to”.', w2: 'Kliknij „Show QR code”.',
-  w3: 'Zeskanuj kod aparatem tego telefonu i otwórz link.', paste: 'Albo wklej tu link',
-  badlink: 'To nie jest link z @name@. Skopiuj go jeszcze raz z komputera.',
-  listen: 'Słuchaj', talk: 'Użyj jako mikrofonu', volume: 'Głośność', delay: 'Opóźnienie',
-  low: 'Małe', balanced: 'Średnie', stable: 'Stabilne', device: 'To połączenie', address: 'Adres komputera',
-  addresshint: 'Jeśli adres komputera się zmienił, wpisz nowy albo zeskanuj kod jeszcze raz.',
-  forget: 'Zapomnij ten komputer', install: 'Zainstaluj na tym telefonie',
-  ios: 'Aby mieć aplikację na ekranie głównym, stuknij Udostępnij, a potem „Do ekranu początkowego”.',
-};
-const EN = Object.fromEntries([...document.querySelectorAll('[data-t]')].map(e => [e.dataset.t, e.textContent]));
-const MSG = {
-  en: {
-    computer: 'Computer', connect: 'Connect', disconnect: 'Disconnect', connecting: 'Connecting…', ready: 'Ready to connect',
-    playing: ms => `Playing, ${ms} ms behind`, silent: 'Connected. Nothing is playing on the computer yet', speaking: 'This phone’s microphone is on',
-    waiting: 'Buffering…', retry: 'Connection lost. Trying again…',
-    noanswer: 'No answer. Check that @name@ is open on the computer and that this phone is on the same Wi-Fi. If the address changed, scan the code again.',
-    'not-sharing': 'Turn on “Others can listen to” on the computer.', 'not-accepting': 'Turn on “Others can send sound here” on the computer.',
-    nothing: 'Turn on Listen, the microphone, or both.', mic: 'Allow the microphone for this page in the browser’s settings.', old: 'This browser is too old. Update it and try again.',
-  },
-  pl: {
-    computer: 'Komputer', connect: 'Połącz', disconnect: 'Rozłącz', connecting: 'Łączenie…', ready: 'Gotowe do połączenia',
-    playing: ms => `Gra, opóźnienie ${ms} ms`, silent: 'Połączono. Na komputerze nic jeszcze nie gra', speaking: 'Mikrofon telefonu jest włączony',
-    waiting: 'Buforowanie…', retry: 'Utracono połączenie. Próbuję ponownie…',
-    noanswer: 'Brak odpowiedzi. Sprawdź, czy @name@ jest otwarty na komputerze i czy telefon jest w tej samej sieci Wi-Fi. Jeśli adres się zmienił, zeskanuj kod jeszcze raz.',
-    'not-sharing': 'Włącz na komputerze „Others can listen to”.', 'not-accepting': 'Włącz na komputerze „Others can send sound here”.',
-    nothing: 'Włącz słuchanie, mikrofon albo jedno i drugie.', mic: 'Zezwól tej stronie na mikrofon w ustawieniach przeglądarki.', old: 'Ta przeglądarka jest za stara. Zaktualizuj ją i spróbuj ponownie.',
-  },
-}[lang === 'pl' ? 'pl' : 'en'];
-
-document.documentElement.lang = lang === 'pl' ? 'pl' : 'en';
-if (lang === 'pl') {
-  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = PL[e.dataset.t] ?? EN[e.dataset.t]; });
-  document.querySelector('header a').href = '/aplikacje/@slug@/';
-}
 
 // ---- Saved computers ----
 
@@ -52,6 +14,27 @@ const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('@slug@-' + k) ?? ('@slug@' === 'audioahoy' ? localStorage.getItem('sf-' + k) : null)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem('@slug@-' + k, JSON.stringify(v)); } catch { /* private mode: lasts for this visit */ } },
 };
+// A saved choice wins over the language suggested by the computer's QR.
+const languages = @languages@;
+const supported = code => typeof code === 'string' && Object.prototype.hasOwnProperty.call(languages, code);
+const choice = $('language');
+for (const [code, messages] of Object.entries(languages)) {
+  choice.add(new Option(messages.name, code));
+}
+let MSG;
+function applyLanguage(code) {
+  MSG = languages[code];
+  document.documentElement.lang = choice.value = code;
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = MSG[e.dataset.t]; });
+}
+applyLanguage([store.get('language', null), params.get('lang'), '@lang@'].find(supported));
+choice.onchange = () => {
+  store.set('language', choice.value);
+  applyLanguage(choice.value);
+  if (told) say(told, true);
+  render();
+};
+
 let devices = store.get('devices', []);
 let current = devices[0];
 
@@ -206,7 +189,7 @@ function adopt(l) {
     if (m.t === 'error') {
       if (retry && devices.length > 1) { refused.set(d, performance.now()); return lose(l); }
       stop();
-      say(MSG[m.code] || m.code, true);
+      say(m.code, true);
     }
     if (m.t === 'ok') {
       l.live = true;
@@ -216,7 +199,7 @@ function adopt(l) {
       player = new AudioWorkletNode(ctx, 'sf-player', { numberOfInputs: 0, outputChannelCount: [2], processorOptions: { frame: m.frame, mode: mode() } });
       player.port.onmessage = ({ data }) => { stats = data; if ($('listen').checked) meter(data.peak); };
       player.connect(gain);
-      if ($('talk').checked) await openMic(m.frame, audio).catch(() => { stop(); say(MSG.mic, true); });
+      if ($('talk').checked) await openMic(m.frame, audio).catch(() => { stop(); say('mic', true); });
       mediaSession();
       render();
     }
@@ -226,7 +209,7 @@ function adopt(l) {
 }
 
 function missed() {
-  if (!retry) { stop(); return say(MSG.noanswer, true); }
+  if (!retry) { stop(); return say('noanswer', true); }
   again();
 }
 
@@ -246,12 +229,12 @@ function again() {
 
 async function start() {
   told = '';
-  if (!$('listen').checked && !$('talk').checked) return say(MSG.nothing, true);
-  if (!window.RTCPeerConnection || !window.AudioWorkletNode) return say(MSG.old, true);
+  if (!$('listen').checked && !$('talk').checked) return say('nothing', true);
+  if (!window.RTCPeerConnection || !window.AudioWorkletNode) return say('old', true);
   wanted = true;
   retry = 0;
   render();
-  try { await openSound(); } catch { stop(); return say(MSG.old, true); }
+  try { await openSound(); } catch { stop(); return say('old', true); }
   if (wanted) connect();
 }
 
@@ -278,7 +261,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) hurr
 function deviceName() {
   const ua = navigator.userAgent;
   const what = /iPhone/.test(ua) ? 'iPhone' : IOS ? 'iPad' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'Linux';
-  return `${what} (${lang === 'pl' ? 'przeglądarka' : 'browser'})`;
+  return `${what} (${MSG.browser})`;
 }
 
 function mediaSession() {
@@ -310,7 +293,11 @@ function meter(p) { peak = Math.max(peak * 0.8, p); }
   requestAnimationFrame(draw);
 })();
 
-function say(text, bad) { told = text; $('status').textContent = text; $('status').className = bad ? 'bad' : ''; }
+function say(key, bad) {
+  told = key;
+  $('status').textContent = Object.prototype.hasOwnProperty.call(MSG, key) ? MSG[key] : key;
+  $('status').className = bad ? 'bad' : '';
+}
 
 function render() {
   $('welcome').hidden = !!current;
@@ -333,7 +320,7 @@ function render() {
   const live = link?.live;
   const text = !wanted ? MSG.ready : !live ? (retry ? MSG.retry : MSG.connecting)
     : !$('listen').checked ? MSG.speaking : !stats.playing ? MSG.waiting
-    : shown < 0.02 ? MSG.silent : MSG.playing(Math.round(stats.ms / 10) * 10);
+    : shown < 0.02 ? MSG.silent : MSG.playing.replace('{ms}', Math.round(stats.ms / 10) * 10);
   if ($('status').textContent !== text) { $('status').textContent = text; $('status').className = ''; }
 }
 setInterval(render, 1000);
