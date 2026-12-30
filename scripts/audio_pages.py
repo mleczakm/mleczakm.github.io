@@ -4,13 +4,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'templates/audio'
 POLISH = {
+    'Listen to your computer in the browser of any phone, over your own Wi-Fi.':
+        'Słuchaj dźwięku z komputera w przeglądarce telefonu przez domową sieć Wi-Fi.',
     'This computer': 'Ten komputer', 'Others can listen to': 'Udostępniaj dźwięk',
     'Everything this computer plays': 'Dźwięk systemowy', 'Connect to another device': 'Połącz z urządzeniem',
     'Listen to it on this phone': 'Słuchaj na telefonie', 'Others can send sound here': 'Odbieraj dźwięk na',
     'Virtual microphone for other apps': 'Wirtualny mikrofon dla aplikacji',
     'Send it this phone’s sound': 'Wysyłaj dźwięk telefonu', 'Listen to it on': 'Odtwarzaj na',
     'Default speakers': 'Domyślne głośniki', 'Show QR code': 'Pokaż kod QR',
-    "'Connect'": "'Połącz'", "'Disconnect'": "'Rozłącz'", '>Microphone<': '>Mikrofon<',
+    '>Microphone<': '>Mikrofon<',
     'Playing, 80 ms behind': 'Odtwarzanie, 80 ms opóźnienia',
 }
 VIOLET = {
@@ -38,6 +40,8 @@ def build(check=False):
                 if template.name in ('demo.js', 'app.js', 'index.html'):
                     for source, value in POLISH.items():
                         data = data.replace(source, value)
+                if template.name == 'demo.js':
+                    data = data.replace("'Connect'", "'Połącz'").replace("'Disconnect'", "'Rozłącz'")
             if check:
                 assert data == path.read_text(), f'{path} needs regeneration'
             else:

@@ -1,4 +1,5 @@
 {
+  "lang": "@lang@",
   "name": "@name@",
   "short_name": "@name@",
   "scope": "./",

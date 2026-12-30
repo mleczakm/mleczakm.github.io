@@ -62,13 +62,17 @@ for lang, file in audio_editions.items():
         assert (ROOT / image.removeprefix('https://mleczakm.github.io/')).is_file(), image
     assert f'<loc>{url}</loc>' in (ROOT / 'sitemap.xml').read_text()
 assert pages[audio_editions['pl']].ids == pages[audio_editions['en']].ids, 'Audio editions: section IDs differ'
-for file in audio_editions.values():
+for lang, file in audio_editions.items():
     folder = (ROOT / file).parent
     for script in ('demo.js', 'app/app.js', 'app/audio-worklet.js', 'app/sw.js'):
         subprocess.run(['node', '--check', str(folder/script)], check=True)
     web_app = folder/'app'
     manifest = json.loads((web_app/'manifest.webmanifest').read_text())
-    assert manifest['scope'] == manifest['id'] == f'/aplikacje/{folder.name}/app/'
+    site_manifest = json.loads((folder/'site.webmanifest').read_text())
+    assert manifest['lang'] == site_manifest['lang'] == lang
+    assert manifest['name'] == site_manifest['name']
+    assert manifest['theme_color'] == site_manifest['theme_color']
+    assert manifest['start_url'] == manifest['scope'] == manifest['id'] == f'/aplikacje/{folder.name}/app/'
     assert manifest['name'].lower() == folder.name
     assert 'a=ice-ufrag:soundferry' in (web_app/'app.js').read_text()
     for icon in manifest['icons']: assert (web_app/icon['src']).is_file(), f"Audio editions web app: missing {icon['src']}"
