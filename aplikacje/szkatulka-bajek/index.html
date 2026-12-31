@@ -22,6 +22,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Ilustracja: rozświetlony zamek w otwartej szkatułce na tle nocnego nieba, napis Szkatułka Bajek i przycisk Zostań testerem na Androidzie">
+  <meta property="og:video" content="https://mleczakm.github.io/aplikacje/szkatulka-bajek/video/promo-pl.mp4">
+  <meta property="og:video:type" content="video/mp4">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Zostań testerem Szkatułki Bajek">
   <meta name="twitter:description" content="Bajki do słuchania na Androidzie, bez reklam i bez internetu. Pomóż nam przetestować aplikację przed premierą.">
@@ -64,10 +66,14 @@
         <p class="lead">Szkatułka Bajek to słuchowiska dla dzieci na Androida. Pobierasz je raz, a&nbsp;dziecko słucha bez internetu, reklam i&nbsp;polecanych filmów. Szukamy rodziców, którzy wypróbują ją przed premierą.</p>
         <a class="primary" href="#instrukcja" data-open>Zostań testerem <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <p class="terms">Bezpłatnie. Potrzebujesz telefonu z&nbsp;Androidem 7 lub nowszym i&nbsp;konta Google.</p>
+        <p class="terms">Na iPhone’a? Działa też <a href="https://bajki.mleczki.pl">wersja webowa (PWA)</a> — bez instalacji.</p>
       </div>
       <div class="banner">
         <svg aria-hidden="true"><use href="#stars"/></svg>
-        <img src="podglad.webp" width="1794" height="876" fetchpriority="high" alt="Szkatułka Bajek – rozświetlony zamek w otwartej szkatułce na tle nocnego nieba">
+        <video autoplay muted loop playsinline preload="metadata" poster="video/poster-pl.jpg" aria-label="Szkatułka Bajek w akcji — film promocyjny">
+          <source src="video/promo-pl.mp4" type="video/mp4">
+        </video>
+        <button class="video-expand" type="button" aria-pressed="false" aria-label="Powiększ film" title="Powiększ film" data-expand-label="Powiększ film" data-close-label="Zamknij"><span class="icon-expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span class="icon-close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
         <svg aria-hidden="true"><use href="#stars"/></svg>
       </div>
     </section>

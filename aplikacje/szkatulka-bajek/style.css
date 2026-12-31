@@ -52,6 +52,37 @@ main { overflow: clip }
   display: block; width: 100%; height: auto; border-radius: 6% / 12%;
   box-shadow: 0 16px 38px #271b5738, 0 3px 8px #311b5612;
 }
+.banner video {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  border-radius: 6% / 12%; background: #17102e; cursor: pointer;
+  box-shadow: 0 16px 38px #271b5738, 0 3px 8px #311b5612;
+}
+.video-expand {
+  position: absolute; right: 12px; bottom: 12px; z-index: 2;
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 1px solid #ffffff40; border-radius: 50%; background: #170d38cc;
+  color: #fff; cursor: pointer; box-shadow: 0 4px 16px #00000055;
+}
+.video-expand:hover { background: #7437bd; }
+.video-expand svg { display: block; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.video-expand .icon-close { display: none; }
+/* Cinema (theater) mode: the video takes the full page width, the rest dims. */
+body.cinema { overflow-x: clip; }
+body.cinema .hero { display: block; }
+body.cinema .intro { display: none; }
+body.cinema .banner { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; }
+body.cinema .banner video { height: min(86dvh, 56.25vw); border-radius: 0; object-fit: contain; background: #0d0b15; cursor: default; }
+body.cinema .banner > svg { display: none; }
+body.cinema .video-expand { top: 12px; left: 12px; right: auto; bottom: auto; }
+body.cinema .video-expand .icon-close svg { width: 23px; height: 23px; stroke-width: 2.4; }
+body.cinema .video-expand .icon-expand { display: none; }
+body.cinema .video-expand .icon-close { display: block; }
+body.cinema .video-expand { width: 44px; height: 44px; border-color: transparent; background: linear-gradient(110deg, #f229a8, #7437bd); }
+body.cinema .video-expand:hover { filter: brightness(1.15); background: linear-gradient(110deg, #f229a8, #7437bd); }
+body.cinema header,
+body.cinema main > section:not(.hero),
+body.cinema footer { opacity: .3; filter: saturate(.6); }
+header, main > section, footer { transition: opacity .3s ease; }
 .banner svg { position: absolute; width: 9%; height: auto; aspect-ratio: 1; color: #efab28 }
 .banner svg:first-child { top: -15%; right: -3%; transform: scaleX(-1) }
 .banner svg:last-child { bottom: -14%; left: -3% }
