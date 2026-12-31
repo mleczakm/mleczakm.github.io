@@ -115,18 +115,40 @@ assert pages[tester_pages['pl']].ids == pages[tester_pages['en']].ids, 'Tester p
 assert alternates(pages[tester_pages['pl']]) == alternates(pages[tester_pages['en']]), 'Tester pages: hreflang links are not reciprocal'
 subprocess.run(['node', '--check', str((ROOT / tester_page).with_name('testy.js'))], check=True)
 
+ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9',
+      'image': 'http://www.google.com/schemas/sitemap-image/1.1'}
+sitemap = {entry.findtext('sm:loc', namespaces=ns): entry
+           for entry in ET.parse(ROOT/'sitemap.xml').findall('sm:url', ns)}
+
 for lang, file in [('pl','index.html'),('en','en/index.html')]:
     p=pages[file]; tags=p.tags
     assert next(a['lang'] for t,a in tags if t=='html')==lang
     assert sum(t=='h1' for t,a in tags)==1
     canonical=next(a['href'] for t,a in tags if t=='link' and a.get('rel')=='canonical')
     assert canonical=='https://mleczakm.github.io/'+('en/' if lang=='en' else '')
-    assert {a.get('hreflang') for t,a in tags if t=='link' and a.get('rel')=='alternate'}=={'pl','en','x-default'}
+    assert alternates(p) == {'pl': '/', 'en': '/en/', 'x-default': '/'}
+    meta = {a.get('property') or a.get('name'): a.get('content') for t, a in tags if t == 'meta'}
+    assert meta['og:url'] == canonical and meta['twitter:card'] == 'summary_large_image'
+    assert meta['description'] == meta['og:description'] == meta['twitter:description']
+    assert meta['og:title'] == meta['twitter:title']
+    assert meta['og:image:alt'] == meta['twitter:image:alt'] and meta['og:image:alt']
+    share = meta['og:image']
+    assert share == meta['twitter:image'] and share.split('?')[0] == f'https://mleczakm.github.io/assets/social-{lang}.png'
+    png = (ROOT / urlsplit(share).path.lstrip('/')).read_bytes()
+    assert png[:8] == b'\x89PNG\r\n\x1a\n' and meta['og:image:type'] == 'image/png'
+    assert struct.unpack('>II', png[16:24]) == (1200, 630) == (int(meta['og:image:width']), int(meta['og:image:height']))
+    images = {'https://mleczakm.github.io' + a['src'] for t, a in tags if t == 'img' and a['alt']}
+    listed = {loc.text for loc in sitemap[canonical].findall('image:image/image:loc', ns)}
+    assert images == listed, f'{file}: sitemap images differ: {images ^ listed}'
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', p.path.read_text(), re.S)[1])['@graph']
+    web = next(item for item in graph if item['@type'] == 'WebPage')
+    assert web['url'] == canonical and web['inLanguage'] == lang
+    assert web['primaryImageOfPage']['url'] in images
+    assert web['name'] == meta['og:title'] and web['description'] == meta['description']
     assert '/platnosci-blik/' in p.refs
     assert 'https://bezreszty.org.pl' in p.refs
     assert any(t=='form' and a.get('action')=='https://formspree.io/f/xdavweok' and a.get('method')=='POST' for t,a in tags)
     assert not any(t=='script' and a.get('src','').startswith('https:') for t,a in tags), 'Unexpected external runtime'
-    for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',p.path.read_text(),re.S): json.loads(m)
 assert pages['index.html'].ids==pages['en/index.html'].ids, 'Language section IDs differ'
 assert '/blog/' in pages['index.html'].refs and '/blog/en/' in pages['en/index.html'].refs, 'Portfolio does not link the blog'
 og_seen={}
@@ -157,7 +179,6 @@ print(f'OK blog: {len(blog_pages)} pages, canonical URLs, JSON-LD, RSS and sitem
 assert 'weryfikacja' in pages['platnosci-blik/index.html'].ids
 for asset in re.findall(r"url\(['\"]?(/[^)'\"]+)", (ROOT/'assets/site.css').read_text()):
     assert (ROOT/asset.lstrip('/')).is_file(), f'Missing CSS asset: {asset}'
-ET.parse(ROOT/'sitemap.xml')
 subprocess.run(['python3',str(ROOT/'scripts/build.py'),'--check'],check=True)
 subprocess.run(['node','--check',str(ROOT/'assets/site.js')],check=True)
 print('OK bilingual SEO, BLIK permalink, verification, forms, JSON-LD, sitemap and JS syntax')
