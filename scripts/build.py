@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate both static language pages. Standard library only; no runtime framework."""
 import argparse
+from html import escape
 import json
 import re
 from pathlib import Path
@@ -50,9 +51,13 @@ def render(lang):
     # Brand mark shared with mleczki.pl (three slanted bands + m). Keep in sync with assets/favicon.svg.
     mark = '<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#0d5336"/><path d="M0 0h13L6 32H0z" fill="#0f172a"/><path d="M26 0h6v32H19z" fill="#d97706"/><path d="M8 23v-9.5a3.75 3.75 0 0 1 7.5 0V23m0-9.5a3.75 3.75 0 0 1 7.5 0V23" fill="none" stroke="#fff" stroke-width="2.9" stroke-linecap="round"/><circle cx="26.6" cy="22.4" r="1.9" fill="#fde047"/></svg>'
     signature = f'<div class="signature"><img class="avatar" src="/assets/michal.webp" width="400" height="400" loading="lazy" alt=""><p><strong>Michał Mleczko</strong><span>{t("Technologiczny partner","Technology partner")} · Software Architect · AI Engineer</span></p></div>'
-    url = 'https://mleczakm.github.io/' + ('en/' if lang == 'en' else '')
-    title = t('Michał Mleczko — AI w firmie, automatyzacja i szybkie strony', 'Michał Mleczko — Business AI, automation & fast websites')
-    desc = t('Zastępuję kosztowne, ręczne procesy dedykowanym oprogramowaniem i agentami AI. Technologiczny partner od analizy, przez wdrożenie, po utrzymanie: automatyzacje, MCP, sklepy z BLIK i szybkie strony bez WordPressa.', 'I replace costly manual processes with dedicated software and AI agents. A technology partner from analysis through launch to ongoing support: automation, MCP, BLIK commerce and fast websites without WordPress.')
+    home = 'https://mleczakm.github.io/'
+    url = home + t('', 'en/')
+    share = f'{home}assets/social-{lang}.png?v=2'
+    share_alt = t('Michał Mleczko — Agenci AI w Twojej firmie. Zamówienia, płatności i rezerwacje.',
+                  'Michał Mleczko — AI agents for everyday work. Orders, payments and bookings.')
+    title = t('Michał Mleczko — AI w firmie, automatyzacja i szybkie strony', 'AI Agents and Workflow Automation | Michał Mleczko')
+    desc = t('Zastępuję kosztowne, ręczne procesy dedykowanym oprogramowaniem i agentami AI. Technologiczny partner od analizy, przez wdrożenie, po utrzymanie: automatyzacje, MCP, sklepy z BLIK i szybkie strony bez WordPressa.', 'I build custom software and AI agents that automate bookings, match payments to orders and handle customer questions. See examples and book a free 30-minute call.')
     book = BOOKING_URL or '#contact'
     book_attrs = ' target="_blank" rel="noopener noreferrer"' if BOOKING_URL else ''
     nav = [('projects', t('Realizacje', 'Selected work')), ('ai', t('AI w firmie', 'Business AI')), ('about', t('O mnie', 'About')), ('wordpress', 'WordPress → Static')]
@@ -62,19 +67,19 @@ def render(lang):
     navigation += f'<a href="{blog_url}">Blog</a>'
     services = [
         ('01', t('Od procesu do działającego AI', 'From workflow to working AI'), t('Wybieram z zespołem zadania, w których AI ma sens. Ustalamy punkt wyjścia, koszt i kryteria sukcesu, a potem sprawdzamy je w pilotażu.', 'Together with your team, I find the tasks where AI makes sense. We define a baseline, cost and success criteria, then validate them in a pilot.')),
-        ('02', t('Agenci połączeni z Twoją firmą', 'Agents connected to your business'), t('Łączę asystentów z ofertą, rezerwacjami, zadaniami i firmową wiedzą przez MCP oraz API. Rozmowa może prowadzić do wykonania konkretnej pracy.', 'I connect assistants to your catalog, bookings, tasks and company knowledge through MCP and APIs. A conversation can lead to getting real work done.')),
+        ('02', t('Agenci połączeni z Twoją firmą', 'MCP and API integrations'), t('Łączę asystentów z ofertą, rezerwacjami, zadaniami i firmową wiedzą przez MCP oraz API. Rozmowa może prowadzić do wykonania konkretnej pracy.', 'I use the Model Context Protocol (MCP) and APIs to connect AI agents to your tools. An agent can check availability, create a booking or look up an order.')),
         ('03', t('Kontrola po stronie człowieka', 'People stay in control'), t('Projektuję zakresy dostępu, potwierdzanie istotnych operacji i historię zmian. Agent działa w granicach uprawnień użytkownika.', 'I design access scopes, confirmation for consequential actions and change history. Agents work within each user’s permissions.')),
         ('04', t('Wdrożenie, które zostaje z zespołem', 'An implementation your team can own'), t('Integracje, testy, monitoring i dokumentacja. Wprowadzam zespół w nowy sposób pracy i pomagam rozwijać rozwiązanie po uruchomieniu.', 'Integrations, tests, monitoring and documentation. I help your team adopt the new workflow and improve it after launch.')),
     ]
     service_html = ''.join(f'<article class="service-row"><span class="index">{n}</span><div><h3>{h}</h3><p>{p}</p></div></article>' for n,h,p in services)
     projects = [
-        dict(cls='sprint', url='https://sprintspaces.github.io/', name='SprintSpaces', label=t('PROCESY FIRMOWE · AI · MCP', 'BUSINESS WORKFLOWS · AI · MCP'), image=f'<img src="/assets/sprintspaces.webp" width="1554" height="1023" loading="lazy" alt="{t("Tablica SprintSpaces z przykładowymi zadaniami", "SprintSpaces board with sample tasks; Polish interface")}">',
+        dict(cls='sprint', url='https://sprintspaces.github.io/', name='SprintSpaces', label=t('PROCESY FIRMOWE · AI · MCP', 'BUSINESS WORKFLOWS · AI · MCP'), image=f'<img src="/assets/sprintspaces.webp" width="1554" height="1015" loading="lazy" alt="{t("Tablica SprintSpaces z przykładowymi zadaniami", "SprintSpaces project board showing tasks in Polish")}">',
              kpi=('1', t('miejsce zamiast arkuszy i maili', 'place instead of spreadsheets and email')),
              problem=t('Projekty, zgłoszenia i czas pracy rozproszone w arkuszach i mailach. Żeby poznać stan prac, trzeba kogoś zapytać.', 'Projects, tickets and time logs scattered across spreadsheets and email. Finding out where work stands means asking someone.'),
              solution=t('Wspólna przestrzeń pracy zintegrowana z Microsoft 365 i asystent AI, który przez MCP odczytuje i porządkuje zadania.', 'A shared workspace integrated with Microsoft 365, plus an AI assistant that reads and organizes tasks through MCP.'),
              result=t('Stan projektów i czas pracy w jednym miejscu. Pytanie „co czeka na moją decyzję?” zadajesz asystentowi, a nie zespołowi.', 'Project status and time tracking in one place. You ask the assistant “what’s waiting for my decision?” instead of interrupting your team.'),
              chips=['Go', 'Microsoft 365', 'MCP']),
-        dict(cls='ceramiza', url='https://ceramiza.pl', name='Ceramiza', label=t('E-COMMERCE · BLIK · AI', 'E-COMMERCE · BLIK · AI'), image='<div class="ceramiza-art"><img src="/assets/ceramiza.jpg" width="450" height="450" loading="lazy" alt="Ceramiza"><span class="art-caption">handmade · one of a kind</span></div>',
+        dict(cls='ceramiza', url='https://ceramiza.pl', name='Ceramiza', label=t('E-COMMERCE · BLIK · AI', 'E-COMMERCE · BLIK · AI'), image=f'<div class="ceramiza-art"><img src="/assets/ceramiza.jpg" width="1254" height="1254" loading="lazy" alt="{t("Logo Ceramizy w kształcie żarówki", "Ceramiza logo in the shape of a light bulb")}"><span class="art-caption">handmade · one of a kind</span></div>',
              kpi=('0 zł' if lang == 'pl' else 'PLN 0', t('opłat dla operatora płatności', 'in payment-provider fees')),
              problem=t('Każda lampka jest jedyna, więc nie można sprzedać jej dwa razy. Klasyczny operator płatności to umowa i prowizja od każdej transakcji, a ręczne nadawanie paczek zjada czas.', 'Every lamp is one of a kind, so it can never be sold twice. A traditional payment provider means a contract and a fee on every sale, and shipping parcels by hand eats up time.'),
              solution=t('Sklep, który rezerwuje sztukę przy zamówieniu, przyjmuje BLIK na telefon z automatycznym dopasowaniem wpłat, nadaje paczki przez Polkurier i przyjmuje zamówienia w rozmowie z AI.', 'A shop that reserves each piece at checkout, accepts BLIK phone transfers with automatic payment matching, ships through Polkurier and takes orders in a conversation with AI.'),
@@ -86,7 +91,7 @@ def render(lang):
              solution=t('System rezerwacji z karnetami i płatnościami BLIK, przypomnieniami e-mail z kalendarzem .ics oraz asystentem AI, który zapisuje na zajęcia w rozmowie.', 'A booking system with passes and BLIK payments, email reminders with .ics calendar files and an AI assistant that books workshops in conversation.'),
              result=t('Rodzice zapisują się i płacą sami, o każdej porze. Prowadzący dostaje gotową listę uczestników zamiast skrzynki pełnej wiadomości.', 'Parents book and pay on their own, at any hour. The team gets a ready list of participants instead of an inbox full of messages.'),
              chips=['Symfony', 'PostgreSQL', 'MCP']),
-        dict(cls='cargo', url='https://cargo.mleczki.pl', name='Cargo · mleczki.pl', label=t('WYPOŻYCZALNIA · AUTOMATYZACJA', 'RENTALS · AUTOMATION'), image=f'<img src="/assets/cargo.webp" width="800" height="600" loading="lazy" alt="{t("Rower cargo Urban Arrow Family", "Urban Arrow Family cargo bike")}">',
+        dict(cls='cargo', url='https://cargo.mleczki.pl', name='Cargo · mleczki.pl', label=t('WYPOŻYCZALNIA · AUTOMATYZACJA', 'RENTALS · AUTOMATION'), image=f'<img src="/assets/cargo.webp" width="800" height="450" loading="lazy" alt="{t("Rower cargo Urban Arrow Family", "Urban Arrow Family cargo bike")}">',
              kpi=('~30 s', t('od przelewu BLIK do potwierdzonej rezerwacji', 'from BLIK transfer to confirmed booking')),
              problem=t('Wypożyczalnia żyje z kalendarza. Ustalanie terminów przez telefon i pilnowanie zaliczek zabiera czas i grozi podwójną rezerwacją.', 'A rental business lives by its calendar. Arranging dates by phone and chasing deposits takes time and risks double bookings.'),
              solution=t('Kalendarz dostępności sprzętu i dodatków, płatność BLIK z góry oraz panel zamówień, klientów i blokad terminów.', 'An availability calendar for equipment and add-ons, upfront BLIK payment and a dashboard for orders, customers and blocked dates.'),
@@ -145,14 +150,48 @@ def render(lang):
     ]
     booking_button = f'<a class="button consult-book" href="{BOOKING_URL}" target="_blank" rel="noopener noreferrer">{t("Wybierz termin w kalendarzu", "Pick a time in my calendar")} {arrow}</a>' if BOOKING_URL else ''
     faq_html = ''.join(f'<details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>' for q,a in faqs)
-    schema = {"@context":"https://schema.org", "@type":"Person", "name":"Michał Mleczko", "url":"https://mleczakm.github.io/", "jobTitle":"Software Architect & AI Engineer", "email":"do@mleczki.pl", "image":"https://mleczakm.github.io/assets/michal.webp", "sameAs":["https://github.com/mleczakm","https://linkedin.com/in/michal-mleczko/","https://x.com/mleczko_dev"], "knowsAbout":["AI integration","MCP","Software architecture","E-commerce","Static websites","DevOps"]}
+    person = {
+        "@type": "Person", "@id": home + "#person", "name": "Michał Mleczko",
+        "url": home, "jobTitle": "Software Architect & AI Engineer", "email": "do@mleczki.pl",
+        "image": home + "assets/michal.webp",
+        "sameAs": ["https://github.com/mleczakm", "https://linkedin.com/in/michal-mleczko/", "https://x.com/mleczko_dev"],
+        "knowsAbout": ["AI integration", "Workflow automation", "Model Context Protocol (MCP)",
+                       "Software architecture", "E-commerce", "Static websites", "DevOps"],
+    }
+    schema = {"@context": "https://schema.org", "@graph": [
+        person,
+        {"@type": "WebSite", "@id": home + "#website", "url": home, "name": person["name"],
+         "inLanguage": ["pl", "en"], "publisher": {"@id": person["@id"]}},
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "inLanguage": lang,
+         "name": title, "description": desc, "isPartOf": {"@id": home + "#website"},
+         "author": {"@id": person["@id"]}, "about": {"@id": person["@id"]},
+         "primaryImageOfPage": {"@type": "ImageObject", "url": person["image"], "width": 400, "height": 400}},
+    ]}
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><meta name="author" content="Michał Mleczko"><meta name="theme-color" content="#f8fafc">
+<title>{escape(title)}</title><meta name="description" content="{escape(desc)}">
+<meta name="robots" content="max-image-preview:large"><meta name="author" content="Michał Mleczko"><meta name="theme-color" content="#f8fafc">
 <link rel="canonical" href="{url}"><link rel="alternate" hreflang="pl" href="https://mleczakm.github.io/"><link rel="alternate" hreflang="en" href="https://mleczakm.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://mleczakm.github.io/">
-<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:locale" content="{t('pl_PL','en_GB')}"><meta property="og:image" content="https://mleczakm.github.io/assets/social-{lang}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="https://mleczakm.github.io/assets/social-{lang}.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Michał Mleczko">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="{t('pl_PL','en_GB')}">
+<meta property="og:locale:alternate" content="{t('en_GB','pl_PL')}">
+<meta property="og:image" content="{share}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{escape(share_alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@mleczko_dev">
+<meta name="twitter:title" content="{escape(title)}">
+<meta name="twitter:description" content="{escape(desc)}">
+<meta name="twitter:image" content="{share}">
+<meta name="twitter:image:alt" content="{escape(share_alt)}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="/assets/manrope-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
@@ -161,7 +200,7 @@ def render(lang):
 <header class="site-header"><div class="container nav-wrap"><a class="wordmark" href="{t('/', '/en/')}" aria-label="Michał Mleczko — {t('strona główna','home')}">{mark}<span>Michał Mleczko<small>ENGINEER & BUILDER</small></span></a><nav class="desktop-nav" aria-label="{t('Nawigacja główna','Main navigation')}">{navigation}</nav><div class="nav-actions"><a class="language-link" href="{t('/en/','/')}" lang="{t('en','pl')}" hreflang="{t('en','pl')}" aria-label="{t('Switch to English','Przełącz na polski')}">{t('EN','PL')}</a><a href="{book}"{book_attrs} class="button button-small">{t('Umów konsultację','Book a call')} {arrow}</a><button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="{t('Otwórz menu','Open menu')}"><span></span><span></span></button></div></div><nav id="mobile-nav" class="mobile-nav container" aria-label="{t('Nawigacja mobilna','Mobile navigation')}" hidden>{navigation}<a href="/platnosci-blik/">{t('Sklepy z BLIK','BLIK commerce (PL)')}</a></nav></header>
 <main id="main">
 <section class="hero container"><div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> {t('DLA SKLEPÓW, WYPOŻYCZALNI I FIRM USŁUGOWYCH','FOR SHOPS, RENTALS AND SERVICE BUSINESSES')}</p><h1 class="value-title">{t('Zastępuję ręczne procesy <span class="accent">oprogramowaniem i agentami AI.</span>','I replace manual processes <span class="accent">with software and AI agents.</span>')}</h1><p class="hero-lead">{t('Przepisywanie danych, potwierdzanie wpłat, odpowiadanie na te same pytania — za tę pracę płacisz co miesiąc. Zamieniam ją w system, który wykonuje ją za Twój zespół.','Re-keying data, confirming payments, answering the same questions — you pay for that work every month. I turn it into a system that does it for your team.')}</p><p class="hero-detail">{t('Jeden partner od analizy, przez wdrożenie, po utrzymanie. Bez przekazywania projektu między agencjami i bez korporacyjnego narzutu — z odpowiedzialnością za efekt biznesowy, nie tylko za kod.','One partner from analysis through launch to ongoing support. No hand-offs between agencies, no corporate overhead — accountable for the business outcome, not just the code.')}</p><ul class="hero-proof"><li>{t('Analiza procesu i kosztów','Process & cost analysis')}</li><li>{t('Wdrożenie w Twoich narzędziach','Built into your tools')}</li><li>{t('Utrzymanie i rozwój','Support & growth')}</li></ul><div class="hero-actions"><a class="button" href="{book}"{book_attrs}>{t('Umów bezpłatną konsultację · 30 min','Book a free 30-min consultation')} {arrow}</a><a class="text-link" href="#projects">{t('Zobacz efekty wdrożeń','See the outcomes')} <span aria-hidden="true">↓</span></a></div></div>
-<div class="system-visual"><div class="visual-top"><span><span class="status-dot"></span> {t('POMYSŁ → DZIAŁAJĄCY SYSTEM','IDEA → WORKING SYSTEM')}</span><span aria-hidden="true">↗</span></div><div class="orbit-scene" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><svg class="beams" viewBox="0 0 500 380" fill="none"><path d="M100 90C250 90 150 190 250 190S300 85 405 85M90 285C220 285 150 190 250 190S320 285 410 285"/><path class="beam-active" d="M100 90C250 90 150 190 250 190S320 285 410 285"/></svg><span class="orbit-node node-data"><b>≡</b>{t('Twoje dane','Your data')}</span><span class="orbit-node node-ai"><b>✳</b>{t('Agent AI','AI agent')}</span><span class="orbit-node node-tools"><b>⌘</b>MCP / API</span><span class="orbit-node node-result"><b>↗</b>{t('Rezultat','Outcome')}</span><span class="orbit-spark spark-one"></span><span class="orbit-spark spark-two"></span></div><figure class="core"><img src="/assets/michal.webp" width="400" height="400" fetchpriority="high" alt="{t('Michał Mleczko — portret','Michał Mleczko — portrait')}"><figcaption><strong>Michał Mleczko</strong><span>Software Architect · AI Engineer</span></figcaption></figure><div class="visual-bottom"><span class="visual-caption">{t('Dobry pomysł. Przemyślana architektura.','Good ideas. Thoughtful architecture.')}</span></div><a class="floating-note" href="#ai"><span class="note-icon" aria-hidden="true">✳</span><span><strong>{t('AI z dostępem do narzędzi','AI with tools to act')}</strong><small>{t('Zobacz przykładowy proces','Explore a sample workflow')}</small></span>{arrow}</a></div></section>
+<div class="system-visual"><div class="visual-top"><span><span class="status-dot"></span> {t('POMYSŁ → DZIAŁAJĄCY SYSTEM','IDEA → WORKING SYSTEM')}</span><span aria-hidden="true">↗</span></div><div class="orbit-scene" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><svg class="beams" viewBox="0 0 500 380" fill="none"><path d="M100 90C250 90 150 190 250 190S300 85 405 85M90 285C220 285 150 190 250 190S320 285 410 285"/><path class="beam-active" d="M100 90C250 90 150 190 250 190S320 285 410 285"/></svg><span class="orbit-node node-data"><b>≡</b>{t('Twoje dane','Your data')}</span><span class="orbit-node node-ai"><b>✳</b>{t('Agent AI','AI agent')}</span><span class="orbit-node node-tools"><b>⌘</b>MCP / API</span><span class="orbit-node node-result"><b>↗</b>{t('Rezultat','Outcome')}</span><span class="orbit-spark spark-one"></span><span class="orbit-spark spark-two"></span></div><figure class="core"><img src="/assets/michal.webp" width="400" height="400" fetchpriority="high" alt="{t('Michał Mleczko — portret','Portrait of Michał Mleczko')}"><figcaption><strong>Michał Mleczko</strong><span>Software Architect · AI Engineer</span></figcaption></figure><div class="visual-bottom"><span class="visual-caption">{t('Dobry pomysł. Przemyślana architektura.','Good ideas. Thoughtful architecture.')}</span></div><a class="floating-note" href="#ai"><span class="note-icon" aria-hidden="true">✳</span><span><strong>{t('AI z dostępem do narzędzi','AI with tools to act')}</strong><small>{t('Zobacz przykładowy proces','Explore a sample workflow')}</small></span>{arrow}</a></div></section>
 <div class="credibility container"><span>{t('DOŚWIADCZENIE ZDOBYTE W','EXPERIENCE BUILT AT')}</span><div><strong>eMAG<span class="brand-dot">●</span></strong><strong class="gfg">GLOBAL FASHION GROUP</strong><strong>Cobiro</strong><strong class="iiit">IIIT<span>↗</span></strong></div><p>{t('12+ lat łączenia technologii z biznesem','12+ years connecting technology and business')}</p></div>
 <section id="problem" class="section container problem-section"><div><p class="eyebrow">{t('BRZMI ZNAJOMO?','SOUND FAMILIAR?')}</p><h2>{t('Kilka minut.<br><span class="accent">Dziesięć razy dziennie.</span>','A few minutes.<br><span class="accent">Ten times a day.</span>')}</h2><p>{t('Żadna z tych czynności osobno nie wygląda na problem. Razem zabierają zespołowi godziny, za które płacisz co miesiąc.','None of these tasks looks like a problem on its own. Together they take hours of your team’s time, and you pay for them every month.')}</p><p><strong>{t('Dlatego nie zaczynam od AI. Najpierw liczymy, ile taki proces kosztuje dziś, a potem dobieramy narzędzie. Czasem wystarcza prosta automatyzacja.','That’s why I don’t start with AI. First we work out what the process costs today, then we choose the tool. Sometimes simple automation is enough.')}</strong></p></div><ul class="pains">{pains_html}</ul></section>
 <section class="section container process-section"><div class="section-heading"><div><p class="eyebrow">01 / {t('JAK PRACUJĘ','HOW I WORK')}</p><h2>{t('Od analizy do utrzymania.<br><span class="accent">Jeden partner.</span>','From analysis to support.<br><span class="accent">One partner.</span>')}</h2></div><p>{t('Nie przekazuję projektu między zespołami. Zaczynam od kosztu procesu, szybko sprawdzam założenia w pilotażu i odpowiadam za drogę do produkcji — oraz za to, co dzieje się po niej.','No hand-offs between teams. I start with what the process costs, validate assumptions in a pilot and own the path to production — and what happens after it.')}</p></div><div class="process-grid">{steps_html}</div></section>
